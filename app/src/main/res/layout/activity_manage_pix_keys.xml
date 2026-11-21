@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_lg"
+        android:paddingBottom="@dimen/space_xl">
+
+        <TextView
+            android:id="@+id/text_pix_management_title"
+            style="@style/PixelText.Md"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/pix_management_title"
+            android:textColor="@color/black_pure" />
+
+        <TextView
+            android:id="@+id/text_pix_management_subtitle"
+            style="@style/BodyText"
+            android:textSize="20sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:text="@string/pix_management_subtitle"
+            android:textColor="@color/gray_secondary" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/silver_pearl"
+            app:strokeWidth="@dimen/pixel_border">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_lg">
+
+                <TextView
+                    style="@style/PixelText.Sm"
+                    android:textSize="20sp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pix_register_section"
+                    android:textColor="@color/black_pure" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/input_layout_pix_key_type"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:hint="@string/pix_key_type_hint">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/input_pix_key_type"
+                        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:textColor="@color/black_pure"
+                        tools:ignore="LabelFor" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/input_layout_pix_key_value"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:hint="@string/pix_key_value_hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/input_pix_key_value"
+                        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:textColor="@color/black_pure" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_register_pix_key"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/primary_button_height"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+                    android:text="@string/pix_register_button"
+                    android:textColor="@color/white"
+                    app:backgroundTint="@color/black_pure"
+                    app:cornerRadius="8dp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            style="@style/PixelText.Sm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xl"
+            android:textSize="20sp"
+            android:text="@string/pix_registered_section"
+            android:textColor="@color/black_pure" />
+
+        <TextView
+            android:id="@+id/text_pix_empty"
+            style="@style/BodyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:gravity="center"
+            android:padding="@dimen/space_lg"
+            android:text="@string/pix_empty_list"
+            android:textColor="@color/gray_secondary"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/container_pix_keys"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:orientation="vertical" />
+
+        <ProgressBar
+            android:id="@+id/progress_pix"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/space_md"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

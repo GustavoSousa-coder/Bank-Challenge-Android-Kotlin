@@ -28,6 +28,8 @@
         <activity android:name=".ui.register.AccountSetupActivity" android:exported="false" />
         <activity android:name=".ui.main.MainActivity" android:exported="false" />
         <activity android:name=".ui.transactions.TransactionsActivity" />
+        <activity android:name=".ui.pix.PaymentPixActivity" android:exported="false" />
+        <activity android:name=".ui.card.PaymentCardActivity" android:exported="false" />
     </application>
 
 </manifest>

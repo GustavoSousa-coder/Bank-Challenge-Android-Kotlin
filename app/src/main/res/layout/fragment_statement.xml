@@ -39,7 +39,7 @@
             android:layout_height="wrap_content"
             android:checked="true"
             android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-            android:text="Dia" />
+            android:text="@string/dia" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_week"
@@ -47,7 +47,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-            android:text="Semana" />
+            android:text="@string/semana" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_month"
@@ -55,7 +55,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-            android:text="Mês" />
+            android:text="@string/m_s" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_year"
@@ -63,7 +63,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-            android:text="Ano" />
+            android:text="@string/ano" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_custom"
@@ -71,7 +71,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-            android:text="Personalizado" />
+            android:text="@string/personalizado" />
 
     </com.google.android.material.chip.ChipGroup>
 

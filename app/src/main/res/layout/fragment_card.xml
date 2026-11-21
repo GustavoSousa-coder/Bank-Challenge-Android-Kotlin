@@ -1,94 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    android:fitsSystemWindows="true">
-
-    <TextView
-        android:id="@+id/text_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_xl"
-        android:layout_marginStart="@dimen/space_lg"
-        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-        android:text="@string/meus_cart_es"
-        android:textColor="@color/black_pure"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/pager_cards"
-        android:layout_width="match_parent"
-        android:layout_height="210dp"
-        android:layout_marginTop="@dimen/space_lg"
-        android:clipToPadding="false"
-        android:clipChildren="false"
-        android:paddingHorizontal="@dimen/space_lg"
-        app:layout_constraintTop_toBottomOf="@id/text_title" />
+    android:fillViewport="true">
 
     <LinearLayout
-        android:id="@+id/indicator_dots"
-        android:layout_width="wrap_content"
-        android:layout_height="16dp"
-        android:layout_marginTop="@dimen/space_sm"
-        android:gravity="center"
-        android:orientation="horizontal"
-        app:layout_constraintTop_toBottomOf="@id/pager_cards"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <LinearLayout
-        android:id="@+id/actions_row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_lg"
-        android:orientation="horizontal"
-        android:paddingHorizontal="@dimen/space_lg"
-        app:layout_constraintTop_toBottomOf="@id/indicator_dots">
+        android:orientation="vertical"
+        android:padding="@dimen/space_lg"
+        android:paddingBottom="@dimen/space_xl">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_toggle_block"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
+        <TextView
+            style="@style/PixelText.Md"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="@dimen/space_sm"
-            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-            android:text="@string/bloquear"
-            android:textColor="@color/black_pure"
-            app:strokeColor="@color/black_pure" />
+            android:text="@string/card_management_title"
+            android:textColor="@color/black_pure" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_card_settings"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
+        <TextView
+            style="@style/BodyText"
+            android:textSize="20sp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="@dimen/space_sm"
-            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-            android:text="@string/configura_es"
-            android:textColor="@color/black_pure"
-            app:strokeColor="@color/black_pure" />
+            android:layout_marginTop="@dimen/space_xs"
+            android:text="@string/card_management_subtitle"
+            android:textColor="@color/gray_secondary" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            app:cardBackgroundColor="@color/black_pure"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_lg">
+
+                <TextView
+                    style="@style/PixelText.Sm"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="20sp"
+                    android:text="@string/card_create_section"
+                    android:textColor="@color/white" />
+
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:text="@string/card_create_description"
+                    android:textColor="@color/silver_pearl" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_generate_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/primary_button_height"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+                    android:text="@string/card_generate_button"
+                    android:textColor="@color/black_pure"
+                    app:backgroundTint="@color/white"
+                    app:cornerRadius="8dp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            style="@style/PixelText.Sm"
+            android:textSize="20sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xl"
+            android:text="@string/card_registered_section"
+            android:textColor="@color/black_pure" />
+
+        <TextView
+            android:id="@+id/text_cards_empty"
+            style="@style/BodyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:gravity="center"
+            android:padding="@dimen/space_lg"
+            android:text="@string/card_empty_list"
+            android:textColor="@color/gray_secondary"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/container_cards"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:orientation="vertical" />
+
+        <ProgressBar
+            android:id="@+id/progress_cards"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/space_md"
+            android:visibility="gone" />
 
     </LinearLayout>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_add_card"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/space_lg"
-        android:layout_marginTop="@dimen/space_xl"
-        android:backgroundTint="@color/black_pure"
-        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-        android:paddingVertical="@dimen/space_md"
-        android:text="@string/adicionar_novo_cart_o"
-        android:textColor="@color/white"
-        app:cornerRadius="16dp"
-        app:layout_constraintTop_toBottomOf="@id/actions_row" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

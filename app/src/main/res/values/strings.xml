@@ -205,5 +205,122 @@
     <string name="pontos">•••</string>
     <string name="titular">Titular</string>
     <string name="validade">Validade</string>
+    <string name="logout">logout</string>
+
+
+    <!-- Statistics -->
+    <string name="_15_min">15 min</string>
+    <string name="_1_hora">1 hora</string>
+    <string name="_5_min">5 min</string>
+    <string name="estat_sticas">Estatísticas</string>
+    <string name="acompanhe_o_desempenho_das_suas_movimenta_es">Acompanhe o desempenho das suas movimentações.</string>
+    <string name="per_odo_de_an_lise">Período de análise</string>
+    <string name="_1_min">1 min</string>
+    <string name="_24_horas">24 horas</string>
+    <string name="atualizar_estat_sticas">Atualizar estatísticas</string>
+    <string name="n_o_foi_poss_vel_carregar_as_estat_sticas">Não foi possível carregar as estatísticas.</string>
+    <string name="resumo_das_movimenta_es">Resumo das movimentações</string>
+    <string name="total_de_transa_es">TOTAL DE TRANSAÇÕES</string>
+    <string name="_0">0</string>
+    <string name="soma">SOMA</string>
+    <string name="r_0_00">R$ 0,00</string>
+    <string name="m_dia">MÉDIA</string>
+    <string name="_0_00">R$ 0,00</string>
+    <string name="menor_valor">MENOR VALOR</string>
+    <string name="_00">R$ 0,00</string>
+    <string name="maior_valor">MAIOR VALOR</string>
+    <string name="__0">R$ 0,00</string>
+    <string name="under_line">_</string>
+    <string name="nenhuma_movimenta_o_encontrada_nesse_per_odo">Nenhuma movimentação encontrada nesse período.</string>
+
+
+    <!-- ============ TRANSACTIONS HUB ============ -->
+
+    <string name="transactions_hub_title">PAGAMENTOS</string>
+    <string name="transactions_hub_subtitle">Escolha como deseja realizar seu pagamento.</string>
+
+    <string name="transactions_payment_methods">FORMAS DE PAGAMENTO</string>
+
+    <string name="transactions_pix_title">PAGAR COM PIX</string>
+    <string name="transactions_pix_description">Rápido, simples e direto.</string>
+
+    <string name="transactions_card_title">CARTÃO VIRTUAL</string>
+    <string name="transactions_card_description">Utilize os dados do seu cartão virtual.</string>
+
+    <string name="transactions_overview_title">RESUMO DAS TRANSAÇÕES</string>
+    <string name="transactions_overview_description">Acompanhe suas movimentações e consulte o extrato para visualizar os detalhes dos pagamentos.</string>
+
+    <string name="transactions_pix_label">PIX</string>
+    <string name="transactions_pix_summary">Pagamentos</string>
+
+    <string name="transactions_card_label">CARTÃO</string>
+    <string name="transactions_card_summary">Compras</string>
+
+    <string name="cd_payment_pix">Acessar pagamento via Pix</string>
+    <string name="cd_payment_card">Acessar pagamento via cartão virtual</string>
+
+    <!-- ============ PAGAMENTO PIX ============ -->
+
+    <string name="payment_pix_title">PAGAMENTO PIX</string>
+    <string name="payment_pix_subtitle">Informe o valor e a chave Pix de quem vai receber.</string>
+
+    <!-- ============ PAGAMENTO CARTAO ============ -->
+
+    <string name="payment_card_title">PAGAMENTO COM CARTAO</string>
+    <string name="payment_card_subtitle">Escolha seu cartão virtual e informe os dados do pagamento.</string>
+    <string name="payment_card_select_title">SELECIONE SEU CARTAO</string>
+    <string name="payment_card_empty">Nenhum cartão ativo encontrado nesta conta.</string>
+    <string name="payment_card_cvv_title">CODIGO DE SEGURANCA</string>
+    <string name="payment_card_cvv_hint">CVV</string>
+
+    <!-- ============ CAMPOS COMPARTILHADOS ============ -->
+
+    <string name="payment_amount_label">VALOR DO PAGAMENTO</string>
+    <string name="payment_amount_hint">0,00</string>
+    <string name="payment_recipient_title">DADOS DO DESTINATARIO</string>
+    <string name="payment_pix_key_hint">Chave Pix do destinatário</string>
+    <string name="payment_pix_key_helper">Informe a chave Pix cadastrada pelo destinatário.</string>
+    <string name="payment_confirm">CONFIRMAR PAGAMENTO</string>
+
+    <!-- ============ ESTADOS E VALIDACAO ============ -->
+
+    <string name="payment_error_account">Não foi possível identificar sua conta.</string>
+    <string name="payment_error_amount">Informe um valor válido maior que zero.</string>
+    <string name="payment_error_key">Informe a chave Pix do destinatário.</string>
+    <string name="payment_error_cvv">Informe um CVV válido com 3 ou 4 dígitos.</string>
+    <string name="payment_error_generic">Não foi possível concluir o pagamento. Verifique os dados e tente novamente.</string>
+    <string name="payment_error_http">Falha ao realizar pagamento. Código: %1$d</string>
+    <string name="payment_card_load_error">Não foi possível carregar seus cartões.</string>
+    <string name="payment_success_format">Pagamento de R$ %1$s realizado com sucesso.</string>
+    <string name="dia">Dia</string>
+    <string name="semana">Semana</string>
+    <string name="m_s">Mês</string>
+    <string name="ano">Ano</string>
+    <string name="personalizado">Personalizado</string>
+
+    <string name="transactions_management_title">GERENCIAR RECURSOS</string>
+    <string name="transactions_register_pix">CADASTRAR CHAVE PIX</string>
+    <string name="transactions_create_card">CRIAR CARTÃO VIRTUAL</string>
+
+    <string name="pix_management_title">MINHAS CHAVES PIX</string>
+    <string name="pix_management_subtitle">Cadastre e gerencie suas chaves Pix.</string>
+    <string name="pix_register_section">NOVA CHAVE PIX</string>
+    <string name="pix_key_type_hint">TIPO DA CHAVE</string>
+    <string name="pix_key_value_hint">VALOR DA CHAVE</string>
+    <string name="pix_register_button">CADASTRAR CHAVE</string>
+    <string name="pix_registered_section">CHAVES CADASTRADAS</string>
+    <string name="pix_empty_list">Nenhuma chave Pix cadastrada.</string>
+    <string name="pix_delete_button">EXCLUIR</string>
+
+    <string name="card_management_title">MEUS CARTÕES</string>
+    <string name="card_management_subtitle">Gere e gerencie seus cartões virtuais.</string>
+    <string name="card_create_section">NOVO CARTÃO VIRTUAL</string>
+    <string name="card_create_description">Gere um novo cartão virtual para utilizar em suas transações.</string>
+    <string name="card_generate_button">GERAR CARTÃO</string>
+    <string name="card_registered_section">CARTÕES CADASTRADOS</string>
+    <string name="card_empty_list">Nenhum cartão virtual cadastrado.</string>
+    <string name="card_virtual_label">CARTÃO VIRTUAL</string>
+    <string name="card_delete_button">EXCLUIR CARTÃO</string>
+
 
 </resources>

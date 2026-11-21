@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_md"
+    app:cardBackgroundColor="@color/black_pure"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_lg">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/PixelText.Xs"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/card_virtual_label"
+                android:textColor="@color/silver_pearl" />
+
+            <TextView
+                android:id="@+id/text_card_item_status"
+                style="@style/PixelText.Micro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/pixel_green" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/text_card_item_number"
+            style="@style/PixelText.Md"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:letterSpacing="0.08"
+            android:textColor="@color/white" />
+
+        <TextView
+            android:id="@+id/text_card_item_holder"
+            style="@style/BodyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:textColor="@color/silver_pearl" />
+
+        <TextView
+            android:id="@+id/text_card_item_expiration"
+            style="@style/BodyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:textColor="@color/silver_pearl" />
+
+        <TextView
+            android:id="@+id/text_card_item_created"
+            style="@style/BodyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:textColor="@color/gray_secondary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_delete_card"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:text="@string/card_delete_button"
+            android:textColor="@color/pixel_red"
+            app:strokeColor="@color/pixel_red" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

@@ -179,12 +179,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_lg"
-                    android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-                    android:text="logout"
-                    android:textColor="@color/error_red"
-                    android:textSize="17sp"
                     android:background="@drawable/bg_rounded_borders"
                     android:backgroundTint="@color/pixel_red"
+                    android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+                    android:text="@string/logout"
+                    android:textColor="@color/error_red"
+                    android:textSize="17sp"
                     app:rippleColor="@color/error_red" />
 
             </LinearLayout>
