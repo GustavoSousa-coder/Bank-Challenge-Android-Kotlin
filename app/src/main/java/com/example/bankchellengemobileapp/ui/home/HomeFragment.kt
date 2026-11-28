@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
@@ -14,7 +15,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.bankchellengemobileapp.R
 import com.example.bankchellengemobileapp.network.TokenManager
+import com.example.bankchellengemobileapp.ui.card.PaymentCardActivity
 import com.example.bankchellengemobileapp.ui.login.LoginActivity
+import com.example.bankchellengemobileapp.ui.pix.PaymentPixActivity
+import com.example.bankchellengemobileapp.ui.transactions.TransactionsActivity
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.util.Calendar
@@ -39,6 +43,21 @@ class HomeFragment : Fragment() {
         val textName: TextView = view.findViewById(R.id.text_user_name)
         val textBalance: TextView = view.findViewById(R.id.balance_value)
         val textAccount: TextView = view.findViewById(R.id.text_account_value)
+
+        val btnTransfer: Button = view.findViewById(R.id.btn_transfer)
+        btnTransfer.setOnClickListener {
+            startActivity(Intent(requireContext(), TransactionsActivity::class.java))
+        }
+
+        val btnPix: Button = view.findViewById(R.id.btn_pix)
+        btnPix.setOnClickListener {
+            startActivity(Intent(requireContext(), PaymentPixActivity::class.java))
+        }
+
+        val btnCard: Button = view.findViewById(R.id.btn_virtual_card)
+        btnCard.setOnClickListener {
+            startActivity(Intent(requireContext(), PaymentCardActivity::class.java))
+        }
 
         textGreeting.text = getString(R.string.home_greeting_format, getString(currentPeriod()))
 
