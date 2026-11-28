@@ -1,4 +1,5 @@
-import org.gradle.kotlin.dsl.coreLibraryDesugaring
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     alias(libs.plugins.android.application)
@@ -28,28 +29,30 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
-
         isCoreLibraryDesugaringEnabled = true
     }
 
     flavorDimensions += "version"
+
     productFlavors {
         create("demo") {
             dimension = "version"
             applicationIdSuffix = ".demo"
             versionNameSuffix = "-demo"
-            buildConfigField("boolean", "SKIP_VALIDATION", "true")
+            buildConfigField("boolean", "IS_DEMO", "true")
         }
+
         create("full") {
             dimension = "version"
-            buildConfigField("boolean", "SKIP_VALIDATION", "false")
+            buildConfigField("boolean", "IS_DEMO", "false")
         }
     }
 
-    buildFeatures{
+    buildFeatures {
         buildConfig = true
     }
 
@@ -65,26 +68,30 @@ android {
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
-    implementation(libs.firebase.appdistribution.gradle)
     implementation(libs.material)
     implementation(libs.androidx.activity)
+    implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.constraintlayout)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
+    implementation(libs.androidx.fragment.ktx)
+
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.kotlinx.coroutines.android)
 
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
     implementation(libs.logging.interceptor)
-    implementation(libs.androidx.fragment.ktx)
-    runtimeOnly(libs.kotlinx.coroutines.android)
-    runtimeOnly(libs.androidx.lifecycle.runtime.ktx)
 
-    coreLibraryDesugaring (libs.desugar.jdk.libs)
+
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
+
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
 }
 
-tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+tasks.withType<KotlinCompile>().configureEach {
     compilerOptions {
-        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+        jvmTarget.set(JvmTarget.JVM_11)
     }
 }

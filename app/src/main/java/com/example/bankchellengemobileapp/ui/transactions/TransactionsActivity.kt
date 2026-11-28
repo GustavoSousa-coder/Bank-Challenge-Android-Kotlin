@@ -1,3 +1,4 @@
+
 package com.example.bankchellengemobileapp.ui.transactions
 
 import android.content.Intent
@@ -10,6 +11,7 @@ import com.example.bankchellengemobileapp.ui.card.PaymentCardActivity
 import com.example.bankchellengemobileapp.ui.main.MainActivity
 import com.example.bankchellengemobileapp.ui.pix.PaymentPixActivity
 import com.example.bankchellengemobileapp.ui.pix.PixKeyManagementActivity
+import com.example.bankchellengemobileapp.ui.statistics.StatisticsActivity
 
 class TransactionsActivity : AppCompatActivity() {
 
@@ -17,30 +19,43 @@ class TransactionsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_transactions)
 
-        val payWithPix: View = findViewById(R.id.card_payment_pix)
-        payWithPix.setOnClickListener {
-            startActivity(Intent(this, PaymentPixActivity::class.java))
+        findViewById<View>(R.id.card_payment_pix).setOnClickListener {
+            startActivity(
+                Intent(this, PaymentPixActivity::class.java)
+            )
         }
 
-        val payWithCard: View = findViewById(R.id.card_payment_virtual)
-        payWithCard.setOnClickListener {
-            startActivity(Intent(this, PaymentCardActivity::class.java))
+        findViewById<View>(R.id.card_payment_virtual).setOnClickListener {
+            startActivity(
+                Intent(this, PaymentCardActivity::class.java)
+            )
         }
 
-        val registerPixKey: Button = findViewById(R.id.btn_manage_pix_keys)
-        registerPixKey.setOnClickListener {
-            startActivity(Intent(this, PixKeyManagementActivity::class.java))
+        findViewById<Button>(R.id.btn_manage_pix_keys).setOnClickListener {
+            startActivity(
+                Intent(this, PixKeyManagementActivity::class.java)
+            )
         }
 
-        val registerCard: Button = findViewById(R.id.btn_manage_virtual_cards)
-        registerCard.setOnClickListener {
+        findViewById<Button>(R.id.btn_manage_virtual_cards).setOnClickListener {
             val intent = Intent(this, MainActivity::class.java).apply {
-                putExtra("SELECT_TAB", "cards")
-                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                putExtra(
+                    MainActivity.EXTRA_SELECT_TAB,
+                    MainActivity.VALUE_CARDS
+                )
+
+                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
             }
+
             startActivity(intent)
             finish()
         }
-    }
 
+        findViewById<View>(R.id.card_transactions_overview).setOnClickListener {
+            startActivity(
+                Intent(this, StatisticsActivity::class.java)
+            )
+        }
+    }
 }

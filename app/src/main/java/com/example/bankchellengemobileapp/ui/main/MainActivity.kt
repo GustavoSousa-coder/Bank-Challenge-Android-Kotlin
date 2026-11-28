@@ -1,3 +1,4 @@
+
 package com.example.bankchellengemobileapp.ui.main
 
 import android.app.Dialog
@@ -5,6 +6,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.LinearLayout
@@ -32,77 +34,173 @@ import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
-    private val homeFragment = HomeFragment()
-    private val statementFragment = StatementFragment()
-    private val cardFragment = CardFragment()
-    private val profileFragment = ProfileFragment()
+    private lateinit var homeFragment: HomeFragment
+    private lateinit var statementFragment: StatementFragment
+    private lateinit var cardFragment: CardFragment
+    private lateinit var profileFragment: ProfileFragment
 
-    private var activeFragment: Fragment = homeFragment
+    private lateinit var activeFragment: Fragment
+    private lateinit var drawerLayout: DrawerLayout
 
     private val homeViewModel: HomeViewModel by viewModels()
-
-    private lateinit var drawerLayout: DrawerLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val navHome: LinearLayout = findViewById(R.id.nav_home)
-        val navStatement: LinearLayout = findViewById(R.id.nav_statement)
-        val navCards: LinearLayout = findViewById(R.id.nav_cards)
-        val navProfile: LinearLayout = findViewById(R.id.nav_profile)
+        initializeFragments(savedInstanceState)
 
-        if (savedInstanceState == null) {
-            supportFragmentManager.beginTransaction()
-                .add(R.id.fragment_container, profileFragment, "profile").hide(profileFragment)
-                .add(R.id.fragment_container, cardFragment, "cards").hide(cardFragment)
-                .add(R.id.fragment_container, statementFragment, "statement").hide(statementFragment)
-                .add(R.id.fragment_container, homeFragment, "home")
-                .commit()
-
-            val selectTab = intent.getStringExtra("SELECT_TAB")
-            if (selectTab == "cards") {
-                updateSelected(R.id.nav_cards)
-                trocarFragment(cardFragment)
-            } else {
-                updateSelected(R.id.nav_home)
-            }
+        findViewById<LinearLayout>(R.id.nav_home).setOnClickListener {
+            selectTab(R.id.nav_home, homeFragment)
         }
 
-        navHome.setOnClickListener {
-            updateSelected(R.id.nav_home)
-            trocarFragment(homeFragment)
+        findViewById<LinearLayout>(R.id.nav_statement).setOnClickListener {
+            selectTab(R.id.nav_statement, statementFragment)
         }
 
-        navStatement.setOnClickListener {
-            updateSelected(R.id.nav_statement)
-            trocarFragment(statementFragment)
+        findViewById<LinearLayout>(R.id.nav_cards).setOnClickListener {
+            selectTab(R.id.nav_cards, cardFragment)
         }
 
-        navCards.setOnClickListener {
-            updateSelected(R.id.nav_cards)
-            trocarFragment(cardFragment)
-        }
-
-        navProfile.setOnClickListener {
-            updateSelected(R.id.nav_profile)
-            trocarFragment(profileFragment)
+        findViewById<LinearLayout>(R.id.nav_profile).setOnClickListener {
+            selectTab(R.id.nav_profile, profileFragment)
         }
 
         setupDrawer()
+        updateSelectedTab()
+    }
+
+    private fun initializeFragments(savedInstanceState: Bundle?) {
+        val manager = supportFragmentManager
+
+        homeFragment = manager.findFragmentByTag(TAG_HOME) as? HomeFragment
+            ?: HomeFragment()
+
+        statementFragment = manager.findFragmentByTag(TAG_STATEMENT) as? StatementFragment
+            ?: StatementFragment()
+
+        cardFragment = manager.findFragmentByTag(TAG_CARDS) as? CardFragment
+            ?: CardFragment()
+
+        profileFragment = manager.findFragmentByTag(TAG_PROFILE) as? ProfileFragment
+            ?: ProfileFragment()
+
+        if (savedInstanceState == null) {
+            manager.beginTransaction()
+                .setReorderingAllowed(true)
+                .add(R.id.fragment_container, profileFragment, TAG_PROFILE)
+                .hide(profileFragment)
+                .add(R.id.fragment_container, cardFragment, TAG_CARDS)
+                .hide(cardFragment)
+                .add(R.id.fragment_container, statementFragment, TAG_STATEMENT)
+                .hide(statementFragment)
+                .add(R.id.fragment_container, homeFragment, TAG_HOME)
+                .commitNow()
+
+            activeFragment = homeFragment
+
+            if (intent.getStringExtra(EXTRA_SELECT_TAB) == VALUE_CARDS) {
+                selectTab(R.id.nav_cards, cardFragment)
+            }
+        } else {
+            activeFragment = listOf(
+                homeFragment,
+                statementFragment,
+                cardFragment,
+                profileFragment
+            ).firstOrNull { it.isAdded && !it.isHidden }
+                ?: homeFragment
+
+            if (!activeFragment.isAdded) {
+                manager.beginTransaction()
+                    .setReorderingAllowed(true)
+                    .add(R.id.fragment_container, homeFragment, TAG_HOME)
+                    .commitNow()
+
+                activeFragment = homeFragment
+            }
+        }
+    }
+
+    private fun selectTab(
+        selectedId: Int,
+        fragment: Fragment
+    ) {
+        updateSelected(selectedId)
+        showFragment(fragment)
+    }
+
+    private fun showFragment(fragment: Fragment) {
+        if (fragment === activeFragment) return
+
+        if (!fragment.isAdded) {
+            supportFragmentManager.beginTransaction()
+                .setReorderingAllowed(true)
+                .add(R.id.fragment_container, fragment, tagFor(fragment))
+                .hide(activeFragment)
+                .commit()
+
+            activeFragment = fragment
+            return
+        }
+
+        supportFragmentManager.beginTransaction()
+            .setReorderingAllowed(true)
+            .hide(activeFragment)
+            .show(fragment)
+            .commit()
+
+        activeFragment = fragment
+    }
+
+    private fun tagFor(fragment: Fragment): String {
+        return when (fragment) {
+            homeFragment -> TAG_HOME
+            statementFragment -> TAG_STATEMENT
+            cardFragment -> TAG_CARDS
+            profileFragment -> TAG_PROFILE
+            else -> error("Fragmento não reconhecido")
+        }
+    }
+
+    private fun updateSelectedTab() {
+        val selectedId = when (activeFragment) {
+            homeFragment -> R.id.nav_home
+            statementFragment -> R.id.nav_statement
+            cardFragment -> R.id.nav_cards
+            profileFragment -> R.id.nav_profile
+            else -> R.id.nav_home
+        }
+
+        updateSelected(selectedId)
+    }
+
+    private fun updateSelected(idSelected: Int) {
+        val ids = listOf(
+            R.id.nav_home,
+            R.id.nav_statement,
+            R.id.nav_cards,
+            R.id.nav_profile
+        )
+
+        ids.forEach { id ->
+            findViewById<LinearLayout>(id).isSelected = id == idSelected
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (intent.getStringExtra("SELECT_TAB") == "cards") {
-            updateSelected(R.id.nav_cards)
-            trocarFragment(cardFragment)
+
+        if (intent.getStringExtra(EXTRA_SELECT_TAB) == VALUE_CARDS) {
+            selectTab(R.id.nav_cards, cardFragment)
         }
     }
 
     fun openMenu() {
-        drawerLayout.openDrawer(GravityCompat.START)
+        if (::drawerLayout.isInitialized) {
+            drawerLayout.openDrawer(GravityCompat.START)
+        }
     }
 
     private fun setupDrawer() {
@@ -116,8 +214,7 @@ class MainActivity : AppCompatActivity() {
             onDark = true
         ) {
             drawerLayout.closeDrawer(GravityCompat.START)
-            updateSelected(R.id.nav_profile)
-            trocarFragment(profileFragment)
+            selectTab(R.id.nav_profile, profileFragment)
         }
 
         OptionRow.bind(
@@ -127,7 +224,11 @@ class MainActivity : AppCompatActivity() {
             onDark = true
         ) {
             drawerLayout.closeDrawer(GravityCompat.START)
-            Toast.makeText(this, R.string.drawer_settings_soon, Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                R.string.drawer_settings_soon,
+                Toast.LENGTH_SHORT
+            ).show()
         }
 
         OptionRow.bind(
@@ -145,80 +246,94 @@ class MainActivity : AppCompatActivity() {
                 drawerLayout.closeDrawer(GravityCompat.START)
             }
         }
+
         onBackPressedDispatcher.addCallback(this, backCallback)
 
         drawerLayout.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
-            override fun onDrawerOpened(drawerView: android.view.View) {
+            override fun onDrawerOpened(drawerView: View) {
                 backCallback.isEnabled = true
             }
 
-            override fun onDrawerClosed(drawerView: android.view.View) {
+            override fun onDrawerClosed(drawerView: View) {
                 backCallback.isEnabled = false
             }
         })
 
         val drawerName: TextView = findViewById(R.id.drawer_user_name)
+
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 homeViewModel.uiState.collect { state ->
-                    state.client?.let { drawerName.text = it.fullName }
+                    state.client?.let {
+                        drawerName.text = it.fullName
+                    }
                 }
             }
         }
     }
 
     private fun showLogoutDialog() {
-        val view = layoutInflater.inflate(R.layout.view_profile_confirm_dialog, null)
+        val view = layoutInflater.inflate(
+            R.layout.view_profile_confirm_dialog,
+            null
+        )
 
-        view.findViewById<TextView>(R.id.confirm_title).setText(R.string.profile_logout_title)
-        view.findViewById<TextView>(R.id.confirm_desc).setText(R.string.profile_logout_desc)
+        view.findViewById<TextView>(R.id.confirm_title)
+            .setText(R.string.profile_logout_title)
+
+        view.findViewById<TextView>(R.id.confirm_desc)
+            .setText(R.string.profile_logout_desc)
 
         val btnCancel = view.findViewById<TextView>(R.id.btn_cancel_confirm)
         val btnOk = view.findViewById<TextView>(R.id.btn_ok_confirm)
+
         btnCancel.setText(R.string.profile_dialog_cancel)
         btnOk.setText(R.string.profile_logout_confirm)
 
         val dialog = Dialog(this)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setContentView(view)
-        dialog.window?.apply {
-            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+
+        btnCancel.setOnClickListener {
+            dialog.dismiss()
         }
 
-        btnCancel.setOnClickListener { dialog.dismiss() }
         btnOk.setOnClickListener {
             dialog.dismiss()
             logout()
         }
 
         dialog.show()
+
+        dialog.window?.apply {
+            setLayout(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        }
     }
 
     private fun logout() {
         TokenManager.clearToken(this)
+
         startActivity(
-            Intent(this, LoginActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            Intent(this, LoginActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
         )
+
         finish()
     }
 
-    private fun trocarFragment(fragment: Fragment) {
-        if (fragment == activeFragment) return
+    companion object {
+        const val EXTRA_SELECT_TAB = "SELECT_TAB"
+        const val VALUE_CARDS = "cards"
 
-        supportFragmentManager.beginTransaction()
-            .hide(activeFragment)
-            .show(fragment)
-            .commit()
-
-        activeFragment = fragment
-    }
-
-    private fun updateSelected(idSelected: Int) {
-        val ids = listOf(R.id.nav_home, R.id.nav_statement, R.id.nav_cards, R.id.nav_profile)
-        ids.forEach { id ->
-            findViewById<LinearLayout>(id).isSelected = (id == idSelected)
-        }
+        private const val TAG_HOME = "home"
+        private const val TAG_STATEMENT = "statement"
+        private const val TAG_CARDS = "cards"
+        private const val TAG_PROFILE = "profile"
     }
 }

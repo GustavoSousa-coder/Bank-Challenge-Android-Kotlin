@@ -1,11 +1,13 @@
+
 package com.example.bankchellengemobileapp.ui.home
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.bankchellengemobileapp.BuildConfig
 import com.example.bankchellengemobileapp.data.account.model.AccountModel
 import com.example.bankchellengemobileapp.data.client.model.ClientModel
+import com.example.bankchellengemobileapp.data.demo.DemoBankRepository
+import com.example.bankchellengemobileapp.data.demo.DemoMode
 import com.example.bankchellengemobileapp.network.RetrofitClient
 import com.example.bankchellengemobileapp.network.TokenManager
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,16 +35,39 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun load() {
-        if (BuildConfig.SKIP_VALIDATION) {
-            _uiState.update {
-                it.copy(
-                    client = ClientModel(id = "demo", fullName = "Cliente Demo", firstName = "Cliente"),
-                    account = AccountModel(agency = "0001", accountNumber = "00000-0", balance = 1234.56)
-                )
-            }
+        if (DemoMode.enabled) {
+            observeDemoData()
             return
         }
 
+        loadRemoteData()
+    }
+
+    private fun observeDemoData() {
+        viewModelScope.launch {
+            DemoBankRepository.state.collect { demo ->
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        sessionExpired = false,
+                        errorMessage = null,
+                        client = ClientModel(
+                            id = demo.client.id,
+                            fullName = demo.client.fullName,
+                            firstName = demo.client.firstName
+                        ),
+                        account = AccountModel(
+                            agency = demo.account.agency,
+                            accountNumber = demo.account.accountNumber,
+                            balance = demo.account.balance.toDouble()
+                        )
+                    )
+                }
+            }
+        }
+    }
+
+    private fun loadRemoteData() {
         val context = getApplication<Application>()
         val clientUuid = TokenManager.getClientUuid(context)
         val accountId = TokenManager.getAccountId(context)
@@ -53,37 +78,58 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         }
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+            _uiState.update {
+                it.copy(isLoading = true, errorMessage = null, sessionExpired = false)
+            }
+
             try {
-                val clientResponse = RetrofitClient.getClientApi(context).getById(clientUuid)
-                val accountResponse = RetrofitClient.getAccountApi(context).getById(accountId)
+                val clientResponse = RetrofitClient.getClientApi(context)
+                    .getById(clientUuid)
+
+                val accountResponse = RetrofitClient.getAccountApi(context)
+                    .getById(accountId)
 
                 val clientDto = clientResponse.body()
                 val accountDto = accountResponse.body()
 
-                if (clientResponse.isSuccessful && accountResponse.isSuccessful &&
-                    clientDto != null && accountDto != null
+                if (
+                    clientResponse.isSuccessful &&
+                    accountResponse.isSuccessful &&
+                    clientDto != null &&
+                    accountDto != null
                 ) {
-                    val client = ClientModel(
-                        id = clientDto.uuid.toString(),
-                        fullName = clientDto.name,
-                        firstName = clientDto.name.trim().substringBefore(" ")
-                    )
-                    val account = AccountModel(
-                        agency = "",
-                        accountNumber = "",
-                        balance = accountDto.balance.toDouble()
-                    )
-                    _uiState.update { it.copy(isLoading = false, client = client, account = account) }
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            client = ClientModel(
+                                id = clientDto.uuid.toString(),
+                                fullName = clientDto.name,
+                                firstName = clientDto.name.trim().substringBefore(" ")
+                            ),
+                            account = AccountModel(
+                                agency = "",
+                                accountNumber = "",
+                                balance = accountDto.balance.toDouble()
+                            )
+                        )
+                    }
                 } else {
                     _uiState.update {
-                        it.copy(isLoading = false, errorMessage = "Não foi possível carregar os dados")
+                        it.copy(
+                            isLoading = false,
+                            errorMessage = "Não foi possível carregar os dados"
+                        )
                     }
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _uiState.update { it.copy(isLoading = false, errorMessage = "Erro de conexão") }
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        errorMessage = "Erro de conexão"
+                    )
+                }
             }
         }
     }

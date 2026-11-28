@@ -7,18 +7,26 @@ import android.widget.Button
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.bankchellengemobileapp.R
+import com.example.bankchellengemobileapp.data.demo.DemoMode
+import com.example.bankchellengemobileapp.data.demo.DemoOperationResult
 import com.example.bankchellengemobileapp.data.enums.TransactionMethod
 import com.example.bankchellengemobileapp.data.transactions.dto.TransactionRequestDTO
 import com.example.bankchellengemobileapp.network.RetrofitClient
 import com.example.bankchellengemobileapp.network.TokenManager
+import com.example.bankchellengemobileapp.ui.common.DemoBankViewModel
 import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
+import java.text.NumberFormat
+import java.util.Locale
 
 class PaymentPixActivity : AppCompatActivity() {
+
+    private val demoViewModel: DemoBankViewModel by viewModels()
 
     private lateinit var amountInput: TextInputEditText
     private lateinit var keyInput: TextInputEditText
@@ -42,14 +50,11 @@ class PaymentPixActivity : AppCompatActivity() {
     }
 
     private fun performPayment() {
-        val accountId = TokenManager.getAccountId(this)
+        val amountText = amountInput.text
+            .toString()
+            .trim()
+            .replace(",", ".")
 
-        if (accountId == null) {
-            showError(getString(R.string.payment_error_account))
-            return
-        }
-
-        val amountText = amountInput.text.toString().trim().replace(",", ".")
         val amount = amountText.toBigDecimalOrNull()
         val key = keyInput.text.toString().trim()
 
@@ -60,6 +65,50 @@ class PaymentPixActivity : AppCompatActivity() {
 
         if (key.isBlank()) {
             showError(getString(R.string.payment_error_key))
+            return
+        }
+
+        errorText.visibility = View.GONE
+
+        if (DemoMode.enabled) {
+            val result = demoViewModel.makePayment(
+                amount = amount,
+                recipientKey = key,
+                method = TransactionMethod.PIX
+            )
+
+            when (result) {
+                DemoOperationResult.SUCCESS -> {
+                    val formatted = NumberFormat.getCurrencyInstance(
+                        Locale.forLanguageTag("pt-BR")
+                    ).format(amount)
+
+                    Toast.makeText(
+                        this,
+                        amount.setScale(2, java.math.RoundingMode.HALF_UP).toPlainString(),
+                        Toast.LENGTH_LONG
+                    ).show()
+
+                    finish()
+                }
+
+                DemoOperationResult.INSUFFICIENT_BALANCE ->
+                    showError("Saldo insuficiente para realizar o pagamento.")
+
+                DemoOperationResult.INVALID_AMOUNT ->
+                    showError(getString(R.string.payment_error_amount))
+
+                else ->
+                    showError(getString(R.string.payment_error_generic))
+            }
+
+            return
+        }
+
+        val accountId = TokenManager.getAccountId(this)
+
+        if (accountId == null) {
+            showError(getString(R.string.payment_error_account))
             return
         }
 
@@ -97,7 +146,6 @@ class PaymentPixActivity : AppCompatActivity() {
                         )
                     )
                 }
-
             } catch (e: Exception) {
                 showError(getString(R.string.payment_error_generic))
             } finally {
