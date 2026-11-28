@@ -30,6 +30,8 @@
         <activity android:name=".ui.transactions.TransactionsActivity" />
         <activity android:name=".ui.pix.PaymentPixActivity" android:exported="false" />
         <activity android:name=".ui.card.PaymentCardActivity" android:exported="false" />
+        <activity android:name=".ui.pix.PixKeyManagementActivity" android:exported="false" />
+        <activity android:name=".ui.statistics.StatisticsActivity" android:exported="false" />
     </application>
 
 </manifest>
