@@ -1,37 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="horizontal"
-    android:gravity="center_vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
     android:clickable="true"
     android:focusable="true"
-    android:paddingVertical="@dimen/space_md">
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/profile_action_min_height"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/space_lg">
 
     <ImageView
+        android:id="@+id/option_icon"
         android:layout_width="22dp"
         android:layout_height="22dp"
-        android:src="@drawable/ic_user"
-        app:tint="@color/black_pure"
-        android:importantForAccessibility="no" />
+        android:importantForAccessibility="no"
+        app:tint="@color/black_pure" />
 
     <TextView
+        android:id="@+id/option_title"
+        style="@style/PixelText"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
         android:layout_marginStart="@dimen/space_md"
-        android:text="Dados pessoais"
+        android:layout_weight="1"
         android:textColor="@color/black_pure"
-        android:textSize="15sp"
-        tools:ignore="HardcodedText" />
+        android:textSize="20sp" />
 
     <ImageView
+        android:id="@+id/option_chevron"
         android:layout_width="16dp"
         android:layout_height="16dp"
-        app:tint="@color/gray_secondary"
-        android:importantForAccessibility="no" />
-
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_chevron_right"
+        app:tint="@color/gray_secondary" />
 </LinearLayout>

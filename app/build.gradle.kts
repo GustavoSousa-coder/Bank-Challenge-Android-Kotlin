@@ -6,11 +6,7 @@ plugins {
 
 android {
     namespace = "com.example.bankchellengemobileapp"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.example.bankchellengemobileapp"
@@ -37,8 +33,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
 
         isCoreLibraryDesugaringEnabled = true
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
     }
 
     flavorDimensions += "version"
@@ -57,6 +51,14 @@ android {
 
     buildFeatures{
         buildConfig = true
+    }
+
+    packaging {
+        resources {
+            excludes += "META-INF/INDEX.LIST"
+            excludes += "META-INF/DEPENDENCIES"
+            excludes += "META-INF/io.netty.versions.properties"
+        }
     }
 }
 
@@ -79,4 +81,10 @@ dependencies {
     runtimeOnly(libs.androidx.lifecycle.runtime.ktx)
 
     coreLibraryDesugaring (libs.desugar.jdk.libs)
+}
+
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+    }
 }

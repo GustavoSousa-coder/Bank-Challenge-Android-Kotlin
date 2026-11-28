@@ -248,6 +248,13 @@
     <string name="transactions_card_description">Utilize os dados do seu cartão virtual.</string>
 
     <string name="transactions_overview_title">RESUMO DAS TRANSAÇÕES</string>
+
+    <!-- Navigation Drawer -->
+    <string name="drawer_account_label">CONTA</string>
+    <string name="drawer_option_profile">Perfil</string>
+    <string name="drawer_option_settings">Configurações</string>
+    <string name="drawer_option_logout">Sair</string>
+    <string name="drawer_settings_soon">Em breve</string>
     <string name="transactions_overview_description">Acompanhe suas movimentações e consulte o extrato para visualizar os detalhes dos pagamentos.</string>
 
     <string name="transactions_pix_label">PIX</string>
