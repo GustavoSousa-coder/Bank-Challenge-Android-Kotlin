@@ -1,4 +1,3 @@
-
 package com.example.bankchellengemobileapp.ui.home
 
 import android.content.Intent
@@ -17,11 +16,13 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.bankchellengemobileapp.R
 import com.example.bankchellengemobileapp.data.demo.DemoBankRepository
 import com.example.bankchellengemobileapp.data.demo.DemoMode
+import com.example.bankchellengemobileapp.data.preferences.AppPreferences
 import com.example.bankchellengemobileapp.network.TokenManager
 import com.example.bankchellengemobileapp.ui.card.PaymentCardActivity
 import com.example.bankchellengemobileapp.ui.common.DemoTransactionAdapter
 import com.example.bankchellengemobileapp.ui.login.LoginActivity
 import com.example.bankchellengemobileapp.ui.main.MainActivity
+import com.example.bankchellengemobileapp.ui.notifications.NotificationsActivity
 import com.example.bankchellengemobileapp.ui.pix.PaymentPixActivity
 import com.example.bankchellengemobileapp.ui.transactions.TransactionsActivity
 import com.google.android.material.button.MaterialButton
@@ -49,10 +50,13 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        balanceVisible = AppPreferences.showBalanceOnStartup(requireContext())
+
         val textGreeting = view.findViewById<TextView>(R.id.text_greeting)
         val textName = view.findViewById<TextView>(R.id.text_user_name)
         val textBalance = view.findViewById<TextView>(R.id.balance_value)
         val textAccount = view.findViewById<TextView>(R.id.text_account_value)
+
         val textNoTransactions = view.findViewById<TextView>(
             R.id.text_no_transactions
         )
@@ -86,19 +90,27 @@ class HomeFragment : Fragment() {
         }
 
         view.findViewById<View>(R.id.btn_notifications).setOnClickListener {
-            Toast.makeText(
-                requireContext(),
-                "Nenhuma notificação nova",
-                Toast.LENGTH_SHORT
-            ).show()
+            startActivity(
+                Intent(requireContext(), NotificationsActivity::class.java)
+            )
         }
 
         val toggleBalance = view.findViewById<MaterialButton>(
             R.id.btn_toggle_balance
         )
 
+        toggleBalance.setIconResource(
+            if (balanceVisible) R.drawable.ic_eye
+            else R.drawable.ic_eye_off
+        )
+
         toggleBalance.setOnClickListener {
             balanceVisible = !balanceVisible
+
+            AppPreferences.setShowBalanceOnStartup(
+                requireContext(),
+                balanceVisible
+            )
 
             val currentBalance = viewModel.uiState.value.account?.balance ?: 0.0
 

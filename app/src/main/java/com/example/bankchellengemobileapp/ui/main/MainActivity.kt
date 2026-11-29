@@ -1,4 +1,3 @@
-
 package com.example.bankchellengemobileapp.ui.main
 
 import android.app.Dialog
@@ -11,7 +10,6 @@ import android.view.ViewGroup
 import android.view.Window
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -29,6 +27,7 @@ import com.example.bankchellengemobileapp.ui.home.HomeFragment
 import com.example.bankchellengemobileapp.ui.home.HomeViewModel
 import com.example.bankchellengemobileapp.ui.login.LoginActivity
 import com.example.bankchellengemobileapp.ui.profile.ProfileFragment
+import com.example.bankchellengemobileapp.ui.settings.SettingsActivity
 import com.example.bankchellengemobileapp.ui.statement.StatementFragment
 import kotlinx.coroutines.launch
 
@@ -76,14 +75,16 @@ class MainActivity : AppCompatActivity() {
         homeFragment = manager.findFragmentByTag(TAG_HOME) as? HomeFragment
             ?: HomeFragment()
 
-        statementFragment = manager.findFragmentByTag(TAG_STATEMENT) as? StatementFragment
-            ?: StatementFragment()
+        statementFragment =
+            manager.findFragmentByTag(TAG_STATEMENT) as? StatementFragment
+                ?: StatementFragment()
 
         cardFragment = manager.findFragmentByTag(TAG_CARDS) as? CardFragment
             ?: CardFragment()
 
-        profileFragment = manager.findFragmentByTag(TAG_PROFILE) as? ProfileFragment
-            ?: ProfileFragment()
+        profileFragment =
+            manager.findFragmentByTag(TAG_PROFILE) as? ProfileFragment
+                ?: ProfileFragment()
 
         if (savedInstanceState == null) {
             manager.beginTransaction()
@@ -224,11 +225,7 @@ class MainActivity : AppCompatActivity() {
             onDark = true
         ) {
             drawerLayout.closeDrawer(GravityCompat.START)
-            Toast.makeText(
-                this,
-                R.string.drawer_settings_soon,
-                Toast.LENGTH_SHORT
-            ).show()
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
 
         OptionRow.bind(
@@ -249,15 +246,17 @@ class MainActivity : AppCompatActivity() {
 
         onBackPressedDispatcher.addCallback(this, backCallback)
 
-        drawerLayout.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
-            override fun onDrawerOpened(drawerView: View) {
-                backCallback.isEnabled = true
-            }
+        drawerLayout.addDrawerListener(
+            object : DrawerLayout.SimpleDrawerListener() {
+                override fun onDrawerOpened(drawerView: View) {
+                    backCallback.isEnabled = true
+                }
 
-            override fun onDrawerClosed(drawerView: View) {
-                backCallback.isEnabled = false
+                override fun onDrawerClosed(drawerView: View) {
+                    backCallback.isEnabled = false
+                }
             }
-        })
+        )
 
         val drawerName: TextView = findViewById(R.id.drawer_user_name)
 

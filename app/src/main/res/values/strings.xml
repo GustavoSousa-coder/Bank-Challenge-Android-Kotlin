@@ -1,8 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
 
     <string name="app_name">Bank App</string>
 
-    //--reuso de strings
+    <!-- Reuso de strings -->
     <string name="email">E-mail</string>
     <string name="senha">Senha</string>
     <string name="nome">Nome</string>
@@ -17,7 +18,7 @@
     <string name="period_afternoon">BOA TARDE</string>
     <string name="period_night">BOA NOITE</string>
 
-    //--cards
+    <!-- Cards -->
     <string name="toggle_card_number">Mostrar ou ocultar número do cartão</string>
     <string name="copy_card_number">Copiar número do cartão</string>
     <string name="toggle_cvv">Mostrar ou ocultar CVV</string>
@@ -25,28 +26,24 @@
     <string name="copy_holder_name">Copiar nome do titular</string>
     <string name="copy_expiration">Copiar data de validade</string>
 
-    //--activity_splash
+    <!-- Activity Splash -->
     <string name="seu_banco_digital">Seu Banco Digital</string>
 
-    //--activity_login
+    <!-- Activity Login -->
     <string name="login_title">Login</string>
     <string name="description_sub_title">Entre com seus dados de login</string>
     <string name="text_view_cadastro_login">Não tem conta? Cadastre-se</string>
 
-    //--activity_register
+    <!-- Activity Register -->
     <string name="register_title">Cadastro</string>
     <string name="description_sub_title_register">Preencha os campos para efetuar o cadastro</string>
     <string name="cadastrar">Cadastrar</string>
 
-    //--activity_account_setup
+    <!-- Activity Account Setup -->
     <string name="title_account_setup">Confirme sua conta</string>
     <string name="description_account_setup">Clique no botão confirmar para criar sua conta bancária</string>
 
-    //--teste se fica ou não
-    //
-    //
-    //
-    //
+    <!-- Home -->
     <string name="header_greeting">OLA, BOM DIA</string>
     <string name="header_user_name">Luis Gustavo</string>
     <string name="cd_open_menu">Abrir menu</string>
@@ -75,7 +72,6 @@
     <string name="nav_cards">CARTOES</string>
     <string name="nav_profile">PERFIL</string>
 
-
     <!-- ============ EXTRATO ============ -->
     <string name="statement_title">EXTRATO</string>
     <string name="statement_subtitle">Consulte suas movimentações escolhendo um período.</string>
@@ -91,7 +87,7 @@
     <string name="statement_applying">BUSCANDO...</string>
     <string name="statement_clear">LIMPAR FILTRO</string>
 
-    <!-- Rotulos de periodo (rotulo exibido; o enum permanece em ingles) -->
+    <!-- Rotulos de periodo -->
     <string name="period_seconds">SEGUNDOS</string>
     <string name="period_days">DIAS</string>
     <string name="period_months">MESES</string>
@@ -129,19 +125,22 @@
     <!-- Acessibilidade -->
     <string name="cd_statement_select_date">Selecionar data inicial</string>
 
-    <!-- Resumo relativo (plurais) -->
+    <!-- Resumo relativo -->
     <plurals name="statement_summary_seconds">
         <item quantity="one">Últimos %d segundo</item>
         <item quantity="other">Últimos %d segundos</item>
     </plurals>
+
     <plurals name="statement_summary_days">
         <item quantity="one">Últimos %d dia</item>
         <item quantity="other">Últimos %d dias</item>
     </plurals>
+
     <plurals name="statement_summary_months">
         <item quantity="one">Últimos %d mês</item>
         <item quantity="other">Últimos %d meses</item>
     </plurals>
+
     <plurals name="statement_summary_years">
         <item quantity="one">Último %d ano</item>
         <item quantity="other">Últimos %d anos</item>
@@ -162,7 +161,7 @@
     <string name="card_label_expiry">VALIDADE</string>
     <string name="card_label_cvv">CVV</string>
 
-    <!-- Mascaras (o numero e o CVV ficam ocultos por padrao) -->
+    <!-- Mascaras -->
     <string name="card_number_masked">•••• •••• •••• %1$s</string>
     <string name="card_cvv_masked">•••</string>
 
@@ -193,6 +192,7 @@
     <string name="cd_hide_number">Ocultar número do cartão</string>
     <string name="cd_show_cvv">Mostrar CVV</string>
     <string name="cd_hide_cvv">Ocultar CVV</string>
+
     <string name="pix_bank_online">PIX BANK // ONLINE</string>
     <string name="carregando">CARREGANDO...</string>
     <string name="configura_es">Configurações</string>
@@ -205,8 +205,7 @@
     <string name="pontos">•••</string>
     <string name="titular">Titular</string>
     <string name="validade">Validade</string>
-    <string name="logout">logout</string>
-
+    <string name="logout">SAIR DA CONTA</string>
 
     <!-- Statistics -->
     <string name="_15_min">15 min</string>
@@ -233,12 +232,9 @@
     <string name="under_line">_</string>
     <string name="nenhuma_movimenta_o_encontrada_nesse_per_odo">Nenhuma movimentação encontrada nesse período.</string>
 
-
     <!-- ============ TRANSACTIONS HUB ============ -->
-
     <string name="transactions_hub_title">PAGAMENTOS</string>
     <string name="transactions_hub_subtitle">Escolha como deseja realizar seu pagamento.</string>
-
     <string name="transactions_payment_methods">FORMAS DE PAGAMENTO</string>
 
     <string name="transactions_pix_title">PAGAR COM PIX</string>
@@ -259,7 +255,6 @@
 
     <string name="transactions_pix_label">PIX</string>
     <string name="transactions_pix_summary">Pagamentos</string>
-
     <string name="transactions_card_label">CARTÃO</string>
     <string name="transactions_card_summary">Compras</string>
 
@@ -267,12 +262,10 @@
     <string name="cd_payment_card">Acessar pagamento via cartão virtual</string>
 
     <!-- ============ PAGAMENTO PIX ============ -->
-
     <string name="payment_pix_title">PAGAMENTO PIX</string>
     <string name="payment_pix_subtitle">Informe o valor e a chave Pix de quem vai receber.</string>
 
     <!-- ============ PAGAMENTO CARTAO ============ -->
-
     <string name="payment_card_title">PAGAMENTO COM CARTAO</string>
     <string name="payment_card_subtitle">Escolha seu cartão virtual e informe os dados do pagamento.</string>
     <string name="payment_card_select_title">SELECIONE SEU CARTAO</string>
@@ -281,7 +274,6 @@
     <string name="payment_card_cvv_hint">CVV</string>
 
     <!-- ============ CAMPOS COMPARTILHADOS ============ -->
-
     <string name="payment_amount_label">VALOR DO PAGAMENTO</string>
     <string name="payment_amount_hint">0,00</string>
     <string name="payment_recipient_title">DADOS DO DESTINATARIO</string>
@@ -290,7 +282,6 @@
     <string name="payment_confirm">CONFIRMAR PAGAMENTO</string>
 
     <!-- ============ ESTADOS E VALIDACAO ============ -->
-
     <string name="payment_error_account">Não foi possível identificar sua conta.</string>
     <string name="payment_error_amount">Informe um valor válido maior que zero.</string>
     <string name="payment_error_key">Informe a chave Pix do destinatário.</string>
@@ -299,6 +290,7 @@
     <string name="payment_error_http">Falha ao realizar pagamento. Código: %1$d</string>
     <string name="payment_card_load_error">Não foi possível carregar seus cartões.</string>
     <string name="payment_success_format">Pagamento de R$ %1$s realizado com sucesso.</string>
+
     <string name="dia">Dia</string>
     <string name="semana">Semana</string>
     <string name="m_s">Mês</string>
@@ -329,5 +321,57 @@
     <string name="card_virtual_label">CARTÃO VIRTUAL</string>
     <string name="card_delete_button">EXCLUIR CARTÃO</string>
 
+    <!-- ============ CONFIGURACOES E PERFIL ============ -->
+    <string name="common_back">‹  VOLTAR</string>
+
+    <!-- Configurações -->
+    <string name="settings_title">CONFIGURAÇÕES</string>
+    <string name="settings_subtitle">Personalize o funcionamento do aplicativo.</string>
+
+    <string name="settings_notifications_section">NOTIFICAÇÕES</string>
+    <string name="settings_notifications">Ativar notificações</string>
+    <string name="settings_notifications_description">Controla os avisos exibidos dentro do aplicativo.</string>
+
+    <string name="settings_transaction_alerts">Alertas de movimentações</string>
+    <string name="settings_transaction_description">Exibe avisos sobre pagamentos e recebimentos.</string>
+
+    <string name="settings_security_alerts">Alertas de segurança</string>
+    <string name="settings_security_description">Preferência reservada para futuros avisos de segurança.</string>
+
+    <string name="settings_privacy_section">PRIVACIDADE</string>
+    <string name="settings_show_balance">Mostrar saldo ao abrir</string>
+    <string name="settings_balance_description">Quando desativado, o saldo começa oculto na tela inicial.</string>
+
+    <string name="settings_footer">As preferências são salvas neste dispositivo.</string>
+
+    <!-- Notificações -->
+    <string name="notifications_title">NOTIFICAÇÕES</string>
+    <string name="notifications_subtitle">Acompanhe os avisos e movimentações da sua conta.</string>
+    <string name="notifications_disabled">As notificações estão desativadas nas configurações.</string>
+    <string name="notifications_unavailable">O histórico de notificações ainda não está disponível neste ambiente.</string>
+    <string name="notifications_empty">Nenhuma notificação disponível no momento.</string>
+    <string name="notifications_count">%1$d movimentações recentes</string>
+    <string name="notification_received">RECEBIMENTO</string>
+    <string name="notification_payment">PAGAMENTO REALIZADO</string>
+
+    <!-- Perfil -->
+    <string name="profile_title">MEU PERFIL</string>
+    <string name="profile_client_data">DADOS DO CLIENTE</string>
+    <string name="profile_client_id">IDENTIFICAÇÃO</string>
+    <string name="profile_birth_date">DATA DE NASCIMENTO</string>
+    <string name="profile_status">STATUS DO CLIENTE</string>
+    <string name="profile_photo_description">Foto de perfil</string>
+    <string name="profile_photo_change">Alterar foto</string>
+    <string name="profile_data_unavailable">Não disponível neste ambiente</string>
+    <string name="profile_load_error">Não foi possível carregar os dados do cliente.</string>
+    <string name="profile_settings_option">Configurações</string>
+    <string name="profile_notifications_option">Notificações</string>
+    <string name="profile_options_title">ACESSO RÁPIDO</string>
+
+    <!-- Confirmação de logout -->
+    <string name="profile_logout_title">SAIR DA CONTA?</string>
+    <string name="profile_logout_desc">Tem certeza que deseja encerrar sua sessão?</string>
+    <string name="profile_dialog_cancel">CANCELAR</string>
+    <string name="profile_logout_confirm">SAIR</string>
 
 </resources>

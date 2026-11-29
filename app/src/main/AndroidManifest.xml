@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
@@ -13,25 +13,62 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.BankChellengeMobileApp">
+
         <activity
             android:name=".ui.splash.SplashActivity"
             android:exported="true">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
         </activity>
 
-        <activity android:name=".ui.login.LoginActivity" android:exported="false" />
-        <activity android:name=".ui.register.RegisterActivity" android:exported="false" />
-        <activity android:name=".ui.register.AccountSetupActivity" android:exported="false" />
-        <activity android:name=".ui.main.MainActivity" android:exported="false" />
-        <activity android:name=".ui.transactions.TransactionsActivity" />
-        <activity android:name=".ui.pix.PaymentPixActivity" android:exported="false" />
-        <activity android:name=".ui.card.PaymentCardActivity" android:exported="false" />
-        <activity android:name=".ui.pix.PixKeyManagementActivity" android:exported="false" />
-        <activity android:name=".ui.statistics.StatisticsActivity" android:exported="false" />
+        <activity
+            android:name=".ui.login.LoginActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.register.RegisterActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.register.AccountSetupActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.main.MainActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.transactions.TransactionsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.pix.PaymentPixActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.card.PaymentCardActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.pix.PixKeyManagementActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.statistics.StatisticsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.settings.SettingsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.notifications.NotificationsActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
