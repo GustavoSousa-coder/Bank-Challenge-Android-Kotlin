@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta da marca -->
+    <color name="accent_gold">#F5C542</color>
+    <color name="accent_gold_dark">#D9A91E</color>
+    <color name="accent_gold_soft">#4A3B13</color>
+
+    <!-- Superficies -->
+    <color name="app_background">#111318</color>
+    <color name="surface_primary">#1B1E25</color>
+    <color name="surface_secondary">#242832</color>
+    <color name="surface_elevated">#292E38</color>
+
+    <!-- Textos -->
+    <color name="text_primary">#F4F5F2</color>
+    <color name="text_secondary">#A9AFB9</color>
+    <color name="text_tertiary">#777F8B</color>
+    <color name="text_on_accent">#17191D</color>
+
+    <!-- Estados -->
+    <color name="state_positive">#3CBF82</color>
+    <color name="state_negative">#F06A6A</color>
+    <color name="state_warning">#F5C542</color>
+
+    <!-- Bordas e transparencias -->
+    <color name="outline_subtle">#363B46</color>
+    <color name="glass_surface">#24FFFFFF</color>
+    <color name="glass_stroke">#35FFFFFF</color>
+
+    <!-- Gradientes -->
+    <color name="balance_gradient_start">#29220F</color>
+    <color name="balance_gradient_end">#17191F</color>
+
+    <!-- Recursos antigos preservados -->
+    <color name="black_pure">#0D0D0D</color>
+    <color name="black_soft">#1A1A1E</color>
+    <color name="silver_pearl">#C9CDD3</color>
+    <color name="silver_light">#E8E9EB</color>
+    <color name="white">#FFFFFF</color>
+    <color name="gray_secondary">#8A8D91</color>
+    <color name="gray_disabled">#4A4A4E</color>
+
+    <color name="emerald_accent">#0F5C4A</color>
+    <color name="emerald_accent_light">#1B7A63</color>
+    <color name="error_red">#B23B3B</color>
+
+    <color name="pixel_black">#FF000000</color>
+    <color name="pixel_white">#FFFFFFFF</color>
+    <color name="pixel_card">#FF0A0A0A</color>
+    <color name="pixel_surface">#FF141414</color>
+    <color name="pixel_muted">#FF9A9A9A</color>
+
+    <color name="pixel_green">#FF3ADB76</color>
+    <color name="pixel_red">#FFFF5555</color>
+</resources>

@@ -1,51 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardBackgroundColor="@color/pixel_card"
-    app:cardCornerRadius="0dp"
+    app:cardBackgroundColor="@color/surface_secondary"
+    app:cardCornerRadius="18dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/pixel_white"
-    app:strokeWidth="@dimen/pixel_border">
+    app:strokeColor="@color/outline_subtle"
+    app:strokeWidth="1dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:minHeight="82dp"
         android:padding="@dimen/space_md">
 
         <FrameLayout
             android:id="@+id/transaction_icon_box"
             android:layout_width="@dimen/icon_box_size"
             android:layout_height="@dimen/icon_box_size"
+            android:background="@drawable/bg_transaction_icon"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent">
+            app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
                 android:id="@+id/transaction_icon"
-                android:layout_width="@dimen/icon_size"
-                android:layout_height="@dimen/icon_size"
+                android:layout_width="@dimen/icon_size_sm"
+                android:layout_height="@dimen/icon_size_sm"
                 android:layout_gravity="center"
                 android:importantForAccessibility="no"
-                app:tint="@color/pixel_white"
+                app:tint="@color/accent_gold"
                 tools:src="@drawable/ic_shoping_bag" />
+
         </FrameLayout>
 
         <TextView
             android:id="@+id/transaction_name"
-            style="@style/PixelText.Sm"
+            style="@style/BodyText"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/space_md"
-            android:textSize="17sp"
             android:ellipsize="end"
             android:maxLines="1"
-            app:layout_constraintStart_toEndOf="@id/transaction_icon_box"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/transaction_amount"
+            app:layout_constraintStart_toEndOf="@id/transaction_icon_box"
             app:layout_constraintTop_toTopOf="@id/transaction_icon_box"
-            tools:text="SUPERMERCADO BOM PRECO" />
+            tools:text="SUPERMERCADO BOM PREÇO" />
 
         <TextView
             android:id="@+id/transaction_type"
@@ -54,26 +60,30 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/space_md"
             android:layout_marginTop="@dimen/space_xs"
-            android:textSize="16sp"
             android:ellipsize="end"
             android:maxLines="1"
-            app:layout_constraintStart_toEndOf="@id/transaction_icon_box"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
             app:layout_constraintEnd_toStartOf="@id/transaction_amount"
+            app:layout_constraintStart_toEndOf="@id/transaction_icon_box"
             app:layout_constraintTop_toBottomOf="@id/transaction_name"
-            tools:text="Compra no debito" />
+            tools:text="Compra no débito" />
 
         <TextView
             android:id="@+id/transaction_date"
-            style="@style/PixelText.Micro"
+            style="@style/BodyText"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:textSize="16sp"
             android:layout_marginStart="@dimen/space_md"
             android:layout_marginTop="@dimen/space_xs"
-            app:layout_constraintStart_toEndOf="@id/transaction_icon_box"
-            app:layout_constraintEnd_toStartOf="@id/transaction_amount"
-            app:layout_constraintTop_toBottomOf="@id/transaction_type"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/text_tertiary"
+            android:textSize="11sp"
             app:layout_constraintBottom_toBottomOf="@id/transaction_icon_box"
+            app:layout_constraintEnd_toStartOf="@id/transaction_amount"
+            app:layout_constraintStart_toEndOf="@id/transaction_icon_box"
+            app:layout_constraintTop_toBottomOf="@id/transaction_type"
             tools:text="01 AGO • 14:32" />
 
         <TextView
@@ -82,12 +92,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/space_sm"
-            android:textSize="16sp"
+            android:gravity="end"
+            android:maxWidth="112dp"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            tools:text="- R$ 152,40"
-            tools:textColor="@color/pixel_white" />
+            tools:text="- R$ 152,40" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

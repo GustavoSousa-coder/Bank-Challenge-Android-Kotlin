@@ -373,5 +373,16 @@
     <string name="profile_logout_desc">Tem certeza que deseja encerrar sua sessão?</string>
     <string name="profile_dialog_cancel">CANCELAR</string>
     <string name="profile_logout_confirm">SAIR</string>
+    <string name="nenhuma_movimenta_o_ainda">Nenhuma movimentação ainda</string>
+    <string name="transfer_ncia_r_pida">Transferência rápida</string>
+    <string name="seus_cart_es">Seus cartões</string>
+    <string name="movimenta_es">MOVIMENTAÇÕES</string>
+
+
+    <string name="home_pix_subtitle">Transferência rápida</string>
+    <string name="home_cards_subtitle">Seus cartões</string>
+    <string name="home_transactions_caption">MOVIMENTAÇÕES</string>
+    <string name="home_no_transactions">Nenhuma movimentação ainda</string>
+
 
 </resources>

@@ -1,39 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="Base.Theme.BankChellengeMobileApp" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/silver_pearl</item>
-        <item name="colorOnPrimary">@color/black_pure</item>
+    <style name="Base.Theme.BankChellengeMobileApp"
+        parent="Theme.Material3.DayNight.NoActionBar">
 
-        <item name="colorSecondary">@color/silver_light</item>
-        <item name="colorOnSecondary">@color/black_pure</item>
+        <item name="colorPrimary">@color/accent_gold</item>
+        <item name="colorOnPrimary">@color/text_on_accent</item>
 
-        <item name="android:colorBackground">@color/white</item>
-        <item name="colorOnBackground">@color/silver_light</item>
+        <item name="colorSecondary">@color/accent_gold</item>
+        <item name="colorOnSecondary">@color/text_on_accent</item>
 
-        <item name="colorSurface">@color/black_soft</item>
-        <item name="colorOnSurface">@color/silver_light</item>
+        <item name="colorTertiary">@color/state_positive</item>
 
-        <item name="colorError">@color/error_red</item>
+        <item name="android:colorBackground">@color/app_background</item>
+        <item name="colorSurface">@color/surface_primary</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+
+        <item name="colorSurfaceVariant">@color/surface_secondary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+
+        <item name="colorOutline">@color/outline_subtle</item>
+        <item name="colorError">@color/state_negative</item>
         <item name="colorOnError">@color/white</item>
 
-        <item name="android:statusBarColor">@color/black_pure</item>
-        <item name="android:navigationBarColor">@color/black_pure</item>
+        <item name="android:statusBarColor">@color/app_background</item>
+        <item name="android:navigationBarColor">@color/app_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightNavigationBar" tools:ignore="NewApi">true</item>
     </style>
 
-    <style name="Widget.App.Button.Accent" parent="Widget.Material3.Button">
-        <item name="backgroundTint">@color/emerald_accent</item>
-        <item name="android:textColor">@color/white</item>
+    <style name="Theme.BankChellengeMobileApp"
+        parent="Base.Theme.BankChellengeMobileApp" />
+
+    <style name="Widget.App.Button.Accent"
+        parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/accent_gold</item>
+        <item name="android:textColor">@color/text_on_accent</item>
     </style>
 
     <style name="RoundedCorners">
-        <item name="cornerFamily">cut</item>
-        <item name="cornerSize">10dp</item>
-    </style>
-
-    <style name="Theme.BankChellengeMobileApp" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="android:statusBarColor">@color/black_pure</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
     </style>
 
 </resources>

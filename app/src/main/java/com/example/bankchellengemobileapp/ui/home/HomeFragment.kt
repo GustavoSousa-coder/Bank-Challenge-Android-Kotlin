@@ -1,3 +1,4 @@
+
 package com.example.bankchellengemobileapp.ui.home
 
 import android.content.Intent
@@ -74,15 +75,21 @@ class HomeFragment : Fragment() {
         )
 
         view.findViewById<View>(R.id.btn_transfer).setOnClickListener {
-            startActivity(Intent(requireContext(), TransactionsActivity::class.java))
+            startActivity(
+                Intent(requireContext(), TransactionsActivity::class.java)
+            )
         }
 
         view.findViewById<View>(R.id.btn_pix).setOnClickListener {
-            startActivity(Intent(requireContext(), PaymentPixActivity::class.java))
+            startActivity(
+                Intent(requireContext(), PaymentPixActivity::class.java)
+            )
         }
 
         view.findViewById<View>(R.id.btn_virtual_card).setOnClickListener {
-            startActivity(Intent(requireContext(), PaymentCardActivity::class.java))
+            startActivity(
+                Intent(requireContext(), PaymentCardActivity::class.java)
+            )
         }
 
         view.findViewById<View>(R.id.btn_menu).setOnClickListener {
@@ -112,7 +119,8 @@ class HomeFragment : Fragment() {
                 balanceVisible
             )
 
-            val currentBalance = viewModel.uiState.value.account?.balance ?: 0.0
+            val currentBalance =
+                viewModel.uiState.value.account?.balance ?: 0.0
 
             textBalance.text = if (balanceVisible) {
                 NumberFormat.getCurrencyInstance(
@@ -130,22 +138,29 @@ class HomeFragment : Fragment() {
 
         if (DemoMode.enabled) {
             viewLifecycleOwner.lifecycleScope.launch {
-                viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewLifecycleOwner.repeatOnLifecycle(
+                    Lifecycle.State.STARTED
+                ) {
                     DemoBankRepository.state.collect { state ->
                         transactionAdapter.submitList(
-                            state.transactions.take(4)
+                            state.transactions
                         )
 
                         textNoTransactions.visibility =
-                            if (state.transactions.isEmpty()) View.VISIBLE
-                            else View.GONE
+                            if (state.transactions.isEmpty()) {
+                                View.VISIBLE
+                            } else {
+                                View.GONE
+                            }
                     }
                 }
             }
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            viewLifecycleOwner.repeatOnLifecycle(
+                Lifecycle.State.STARTED
+            ) {
                 viewModel.uiState.collect { state ->
                     if (state.sessionExpired) {
                         goToLogin()
@@ -172,7 +187,11 @@ class HomeFragment : Fragment() {
                                     account.accountNumber.isNotBlank()
 
                         (textAccount.parent as View).visibility =
-                            if (hasAccountData) View.VISIBLE else View.GONE
+                            if (hasAccountData) {
+                                View.VISIBLE
+                            } else {
+                                View.GONE
+                            }
 
                         if (hasAccountData) {
                             textAccount.text = getString(

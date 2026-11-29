@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    android:fitsSystemWindows="true">
+    android:background="@color/app_background">
 
+    <!-- CABECALHO -->
     <LinearLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
@@ -14,106 +15,109 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="@dimen/space_lg"
-        android:paddingTop="@dimen/space_xl"
+        android:paddingTop="@dimen/space_lg"
         android:paddingBottom="@dimen/space_md"
         app:layout_constraintTop_toTopOf="parent">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_menu"
             style="@style/PixelButton"
-            android:layout_width="@dimen/icon_button_size"
-            android:layout_height="@dimen/icon_button_size"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:contentDescription="@string/cd_open_menu"
-            android:background="@color/white"
+            android:backgroundTint="@color/surface_secondary"
             app:icon="@drawable/ic_menu"
             app:iconGravity="textStart"
             app:iconPadding="0dp"
-            app:iconSize="@dimen/icon_size"
-            app:iconTint="@color/pixel_black" />
+            app:iconSize="23dp"
+            app:iconTint="@color/text_primary" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:background="@drawable/bg_rounded_borders">
+            android:layout_marginHorizontal="@dimen/space_md"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/text_greeting"
-                style="@style/PixelText.Xs"
+                style="@style/BodyText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:textSize="20sp"
-                android:textColor="@color/pixel_white"
-                android:text="@string/header_greeting" />
+                android:text="@string/header_greeting"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/text_user_name"
                 style="@style/PixelText.Md"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginVertical="5dp"
-                android:textSize="25sp"
-                android:textColor="@color/pixel_white"
-                android:layout_marginTop="@dimen/space_xs"
-                android:text="@string/header_user_name" />
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/header_user_name"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp" />
         </LinearLayout>
 
         <FrameLayout
-            android:layout_width="@dimen/icon_button_size"
-            android:layout_height="@dimen/icon_button_size">
+            android:layout_width="48dp"
+            android:layout_height="48dp">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_notifications"
                 style="@style/PixelButton"
-                android:layout_width="@dimen/icon_button_size"
-                android:layout_height="@dimen/icon_button_size"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:contentDescription="@string/cd_notifications"
-                android:background="@color/white"
+                android:backgroundTint="@color/surface_secondary"
                 app:icon="@drawable/ic_bell"
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
-                app:iconSize="@dimen/icon_size"
-                app:iconTint="@color/pixel_black" />
+                app:iconSize="23dp"
+                app:iconTint="@color/text_primary" />
 
             <View
                 android:id="@+id/badge_notification"
-                android:layout_width="8dp"
-                android:layout_height="8dp"
+                android:layout_width="9dp"
+                android:layout_height="9dp"
                 android:layout_gravity="top|end"
-                android:layout_marginTop="@dimen/space_xs"
-                android:layout_marginEnd="@dimen/space_xs"
-                android:background="@drawable/bg_rounded_borders"
+                android:layout_marginTop="7dp"
+                android:layout_marginEnd="7dp"
+                android:background="@drawable/bg_notification_dot"
                 android:visibility="gone"
                 android:importantForAccessibility="no" />
         </FrameLayout>
+
     </LinearLayout>
 
+    <!-- CONTEUDO ROLAVEL -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/content_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:clipToPadding="false"
+        android:fillViewport="false"
+        android:overScrollMode="never"
         android:paddingBottom="@dimen/space_xl"
-        app:layout_constraintTop_toBottomOf="@id/header">
+        app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintBottom_toBottomOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/space_xl">
 
+            <!-- SALDO -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/space_lg"
+                android:background="@drawable/bg_balance_gradient"
                 android:orientation="vertical"
-                android:paddingStart="@dimen/space_lg"
-                android:paddingTop="@dimen/space_lg"
-                android:paddingEnd="@dimen/space_xl"
-                android:paddingBottom="@dimen/space_xl"
-                android:background="@drawable/bg_rounded_borders">
+                android:padding="20dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -122,179 +126,216 @@
                     android:orientation="horizontal">
 
                     <TextView
-                        style="@style/PixelText.Xs"
+                        style="@style/BodyText"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:textSize="20sp"
-                        android:textColor="@color/pixel_white"
-                        android:text="@string/balance_label" />
+                        android:text="@string/balance_label"
+                        android:textColor="#D5D0C0"
+                        android:textSize="14sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_toggle_balance"
                         style="@style/PixelButton"
-                        android:layout_width="@dimen/icon_button_small"
-                        android:layout_height="@dimen/icon_button_small"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:contentDescription="@string/cd_hide_balance"
-                        android:background="@drawable/bg_rounded_borders"
+                        android:backgroundTint="#35FFFFFF"
                         app:icon="@drawable/ic_eye"
                         app:iconGravity="textStart"
                         app:iconPadding="0dp"
-                        app:iconSize="@dimen/icon_size_sm"
-                        app:iconTint="@color/pixel_white" />
+                        app:iconSize="19dp"
+                        app:iconTint="@color/accent_gold" />
                 </LinearLayout>
 
                 <TextView
                     android:id="@+id/balance_value"
                     style="@style/PixelText.Balance"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textSize="30sp"
-                    android:textColor="@color/pixel_white"
-                    android:layout_marginTop="@dimen/space_lg"
-                    android:text="@string/balance_value" />
+                    android:layout_marginTop="18dp"
+                    android:text="@string/balance_value"
+                    android:textColor="@color/accent_gold"
+                    android:textSize="29sp"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
 
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/pixel_border"
-                    android:layout_marginTop="@dimen/space_lg"
-                    android:layerType="software" />
+                    android:layout_height="1dp"
+                    android:layout_marginTop="20dp"
+                    android:background="#35FFFFFF" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_md"
+                    android:layout_marginTop="15dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <TextView
-                        style="@style/PixelText.Xs"
+                        style="@style/BodyText"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:textSize="17sp"
-                        android:textColor="@color/pixel_white"
-                        android:text="@string/account_label" />
+                        android:text="@string/account_label"
+                        android:textColor="#D5D0C0"
+                        android:textSize="13sp" />
 
                     <TextView
                         android:id="@+id/text_account_value"
-                        style="@style/PixelText.Sm"
+                        style="@style/BodyText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="19sp"
-                        android:textColor="@color/pixel_white"
-                        android:text="@string/account_value" />
+                        android:text="@string/account_value"
+                        android:textColor="@color/accent_gold"
+                        android:textStyle="bold"
+                        android:textSize="13sp" />
                 </LinearLayout>
+
             </LinearLayout>
 
+            <!-- TRANSFERENCIA -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_transfer"
                 style="@style/PixelButton"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/primary_button_height"
-                android:layout_marginTop="@dimen/space_xl"
+                android:layout_height="58dp"
                 android:layout_marginHorizontal="@dimen/space_lg"
-                android:paddingEnd="@dimen/pixel_shadow_offset"
-                android:paddingBottom="@dimen/pixel_shadow_offset"
+                android:layout_marginTop="@dimen/space_lg"
                 android:text="@string/action_transfer"
-                android:textColor="@color/pixel_white"
-                android:textSize="25sp"
-                android:background="@drawable/bg_rounded_borders"
+                android:textColor="@color/text_on_accent"
+                android:textSize="18sp"
+                app:backgroundTint="@color/accent_gold"
+                app:cornerRadius="16dp"
                 app:icon="@drawable/ic_transfer"
                 app:iconGravity="textStart"
-                app:iconPadding="@dimen/space_md"
-                app:iconSize="@dimen/icon_size"
-                app:iconTint="@color/white"
-                tools:ignore="RtlSymmetry" />
+                app:iconPadding="12dp"
+                app:iconSize="23dp"
+                app:iconTint="@color/text_on_accent" />
 
+            <!-- ACOES RAPIDAS -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_md"
                 android:layout_marginHorizontal="@dimen/space_lg"
+                android:layout_marginTop="@dimen/space_md"
                 android:baselineAligned="false"
                 android:orientation="horizontal">
 
                 <LinearLayout
                     android:id="@+id/btn_pix"
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/action_box_height"
+                    android:layout_height="112dp"
                     android:layout_weight="1"
-                    android:layout_marginEnd="@dimen/space_md"
+                    android:layout_marginEnd="7dp"
+                    android:background="@drawable/bg_action_tile"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingEnd="@dimen/pixel_shadow_offset_sm"
-                    android:paddingBottom="@dimen/pixel_shadow_offset_sm"
-                    android:background="@drawable/bg_rounded_borders"
-                    tools:ignore="RtlSymmetry,UseCompoundDrawables">
+                    android:padding="12dp">
 
                     <ImageView
-                        android:layout_width="@dimen/icon_size_lg"
-                        android:layout_height="@dimen/icon_size_lg"
+                        android:layout_width="29dp"
+                        android:layout_height="29dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_zap"
-                        app:tint="@color/pixel_white" />
+                        app:tint="@color/accent_gold" />
 
                     <TextView
                         style="@style/PixelText.Sm"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/space_sm"
-                        android:textSize="20sp"
-                        android:textColor="@color/pixel_white"
-                        android:text="@string/action_pix" />
+                        android:layout_marginTop="12dp"
+                        android:text="@string/action_pix"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        style="@style/BodyText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="@string/transfer_ncia_r_pida"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/btn_virtual_card"
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/action_box_height"
+                    android:layout_height="112dp"
                     android:layout_weight="1"
+                    android:layout_marginStart="7dp"
+                    android:background="@drawable/bg_action_tile"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingEnd="@dimen/pixel_shadow_offset_sm"
-                    android:paddingBottom="@dimen/pixel_shadow_offset_sm"
-                    android:background="@drawable/bg_rounded_borders"
-                    tools:ignore="RtlSymmetry,UseCompoundDrawables">
+                    android:padding="12dp">
 
                     <ImageView
-                        android:layout_width="@dimen/icon_size_lg"
-                        android:layout_height="@dimen/icon_size_lg"
+                        android:layout_width="29dp"
+                        android:layout_height="29dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_credit_card"
-                        app:tint="@color/pixel_white" />
+                        app:tint="@color/accent_gold" />
 
                     <TextView
                         style="@style/PixelText.Sm"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/space_sm"
-                        android:textSize="20sp"
-                        android:textColor="@color/pixel_white"
-                        android:text="@string/action_virtual_card" />
+                        android:layout_marginTop="12dp"
+                        android:text="@string/action_virtual_card"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        style="@style/BodyText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="@string/seus_cart_es"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp" />
                 </LinearLayout>
+
             </LinearLayout>
 
-            <TextView
-                style="@style/PixelText.Sm"
-                android:layout_width="wrap_content"
+            <!-- HISTORICO -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/space_lg"
+                android:layout_marginHorizontal="@dimen/space_lg"
                 android:layout_marginTop="@dimen/space_xl"
-                android:layout_marginBottom="@dimen/space_md"
-                android:text="@string/transactions_title"
-                android:textSize="20sp"
-                android:textColor="@color/black_pure" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/PixelText.Sm"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/transactions_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/movimenta_es"
+                    android:textColor="@color/accent_gold"
+                    android:textSize="10sp" />
+            </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/transactions_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/space_lg"
+                android:layout_marginTop="@dimen/space_md"
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
@@ -303,13 +344,19 @@
 
             <TextView
                 android:id="@+id/text_no_transactions"
+                style="@style/BodyText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_lg"
                 android:layout_marginTop="@dimen/space_lg"
+                android:background="@drawable/bg_action_tile"
                 android:gravity="center"
-                android:text="Nenhuma movimentação ainda"
-                android:textColor="@color/gray_secondary"
+                android:minHeight="100dp"
+                android:padding="@dimen/space_lg"
+                android:text="@string/nenhuma_movimenta_o_ainda"
+                android:textColor="@color/text_secondary"
                 android:visibility="gone" />
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
