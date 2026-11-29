@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/app_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -21,27 +21,29 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/pix_management_title"
-            android:textColor="@color/black_pure" />
+            android:textColor="@color/text_primary"
+            android:textSize="22sp" />
 
         <TextView
             android:id="@+id/text_pix_management_subtitle"
             style="@style/BodyText"
-            android:textSize="20sp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_xs"
+            android:layout_marginTop="@dimen/space_sm"
             android:text="@string/pix_management_subtitle"
-            android:textColor="@color/gray_secondary" />
+            android:textColor="@color/text_secondary" />
+
+        <!-- Cadastro -->
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_lg"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="12dp"
+            android:layout_marginTop="@dimen/space_xl"
+            app:cardBackgroundColor="@color/surface_primary"
+            app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/silver_pearl"
-            app:strokeWidth="@dimen/pixel_border">
+            app:strokeColor="@color/outline_subtle"
+            app:strokeWidth="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -51,27 +53,38 @@
 
                 <TextView
                     style="@style/PixelText.Sm"
-                    android:textSize="20sp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/pix_register_section"
-                    android:textColor="@color/black_pure" />
+                    android:textColor="@color/accent_gold"
+                    android:textSize="13sp" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/input_layout_pix_key_type"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_md"
-                    android:hint="@string/pix_key_type_hint">
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:hint="@string/pix_key_type_hint"
+                    app:boxBackgroundColor="@color/surface_secondary"
+                    app:boxBackgroundMode="filled"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxStrokeColor="@color/accent_gold"
+                    app:hintTextColor="@color/text_secondary">
 
                     <AutoCompleteTextView
                         android:id="@+id/input_pix_key_type"
-                        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans"
                         android:inputType="none"
-                        android:textColor="@color/black_pure"
+                        android:padding="16dp"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_tertiary"
+                        android:popupBackground="@color/surface_elevated"
                         tools:ignore="LabelFor" />
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -82,41 +95,52 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_md"
-                    android:hint="@string/pix_key_value_hint">
+                    android:hint="@string/pix_key_value_hint"
+                    app:boxBackgroundColor="@color/surface_secondary"
+                    app:boxBackgroundMode="filled"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxStrokeColor="@color/accent_gold"
+                    app:hintTextColor="@color/text_secondary">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/input_pix_key_value"
-                        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans"
                         android:inputType="text"
-                        android:textColor="@color/black_pure" />
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_tertiary" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_register_pix_key"
+                    style="@style/PixelButton"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/primary_button_height"
                     android:layout_marginTop="@dimen/space_lg"
-                    android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                     android:text="@string/pix_register_button"
-                    android:textColor="@color/white"
-                    app:backgroundTint="@color/black_pure"
-                    app:cornerRadius="8dp" />
+                    android:textColor="@color/text_on_accent"
+                    app:backgroundTint="@color/accent_gold"
+                    app:cornerRadius="14dp" />
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- Chaves cadastradas -->
 
         <TextView
             style="@style/PixelText.Sm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_xl"
-            android:textSize="20sp"
             android:text="@string/pix_registered_section"
-            android:textColor="@color/black_pure" />
+            android:textColor="@color/accent_gold"
+            android:textSize="13sp" />
 
         <TextView
             android:id="@+id/text_pix_empty"
@@ -124,17 +148,19 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_md"
+            android:background="@drawable/bg_pix_key_row"
             android:gravity="center"
+            android:minHeight="100dp"
             android:padding="@dimen/space_lg"
             android:text="@string/pix_empty_list"
-            android:textColor="@color/gray_secondary"
+            android:textColor="@color/text_secondary"
             android:visibility="gone" />
 
         <LinearLayout
             android:id="@+id/container_pix_keys"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_sm"
+            android:layout_marginTop="@dimen/space_md"
             android:orientation="vertical" />
 
         <ProgressBar
@@ -143,6 +169,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="@dimen/space_md"
+            android:indeterminateTint="@color/accent_gold"
             android:visibility="gone" />
 
     </LinearLayout>

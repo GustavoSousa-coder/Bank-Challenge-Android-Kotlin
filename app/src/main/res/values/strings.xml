@@ -384,5 +384,7 @@
     <string name="home_transactions_caption">MOVIMENTAÇÕES</string>
     <string name="home_no_transactions">Nenhuma movimentação ainda</string>
 
+    <string name="statement_summary_title">RESUMO DO PERÍODO</string>
+    <string name="seus_dados_de_acesso">SEUS DADOS DE ACESSO</string>
 
 </resources>

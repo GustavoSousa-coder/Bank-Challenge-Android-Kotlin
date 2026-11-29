@@ -4,14 +4,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/app_background"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/space_lg">
+        android:padding="@dimen/space_lg"
+        android:paddingBottom="@dimen/space_xl">
 
         <TextView
             android:layout_width="wrap_content"
@@ -19,26 +20,30 @@
             android:layout_marginTop="@dimen/space_lg"
             android:fontFamily="@font/bitcountpropsingle_cursive_regular"
             android:text="@string/payment_pix_title"
-            android:textColor="@color/black_pure"
-            android:textSize="24sp"
+            android:textColor="@color/text_primary"
+            android:textSize="23sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_sm"
-            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+            android:fontFamily="sans"
             android:text="@string/payment_pix_subtitle"
-            android:textColor="@color/gray_secondary"
-            android:textSize="13sp" />
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <!-- Valor -->
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_xl"
-            app:cardBackgroundColor="@color/black_pure"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="0dp">
+            app:cardBackgroundColor="@color/balance_gradient_start"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/accent_gold_soft"
+            app:strokeWidth="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -50,30 +55,35 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/payment_amount_label"
-                    android:textColor="@color/silver_pearl"
-                    android:textSize="12sp" />
+                    android:textColor="@color/accent_gold"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/bitcountpropsingle_cursive_regular" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_sm"
-                    app:boxBackgroundColor="@color/white"
-                    app:boxBackgroundMode="outline"
-                    app:boxStrokeColor="@color/silver_pearl"
+                    app:boxBackgroundColor="@color/surface_elevated"
+                    app:boxBackgroundMode="filled"
+                    app:boxCornerRadiusBottomEnd="14dp"
+                    app:boxCornerRadiusBottomStart="14dp"
+                    app:boxCornerRadiusTopEnd="14dp"
+                    app:boxCornerRadiusTopStart="14dp"
                     app:hintEnabled="false"
                     app:startIconDrawable="@drawable/ic_transfer"
-                    app:startIconTint="@color/black_pure">
+                    app:startIconTint="@color/accent_gold">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edit_payment_pix_amount"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/payment_amount_hint"
                         android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+                        android:hint="@string/payment_amount_hint"
                         android:inputType="numberDecimal"
                         android:maxLines="1"
-                        android:textColor="@color/black_pure"
-                        android:textColorHint="@color/gray_secondary" />
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_tertiary"
+                        android:textSize="22sp" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -81,33 +91,40 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Destinatário -->
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_xl"
             android:fontFamily="@font/bitcountpropsingle_cursive_regular"
             android:text="@string/payment_recipient_title"
-            android:textColor="@color/black_pure"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:textColor="@color/accent_gold"
+            android:textSize="13sp" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_md"
-            app:boxBackgroundMode="outline"
-            app:boxStrokeColor="@color/black_pure"
-            app:hintEnabled="true">
+            app:boxBackgroundColor="@color/surface_secondary"
+            app:boxBackgroundMode="filled"
+            app:boxCornerRadiusBottomEnd="14dp"
+            app:boxCornerRadiusBottomStart="14dp"
+            app:boxCornerRadiusTopEnd="14dp"
+            app:boxCornerRadiusTopStart="14dp"
+            app:boxStrokeColor="@color/accent_gold"
+            app:hintEnabled="false">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/edit_payment_pix_key"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans"
                 android:hint="@string/payment_pix_key_hint"
-                android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                 android:inputType="text"
                 android:maxLines="1"
-                android:textColor="@color/black_pure" />
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_tertiary" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -115,9 +132,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_sm"
+            android:fontFamily="sans"
             android:text="@string/payment_pix_key_helper"
-            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-            android:textColor="@color/gray_secondary"
+            android:textColor="@color/text_tertiary"
             android:textSize="12sp" />
 
         <TextView
@@ -125,7 +142,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_md"
-            android:textColor="@color/error_red"
+            android:textColor="@color/state_negative"
             android:textSize="13sp"
             android:visibility="gone" />
 
@@ -135,19 +152,19 @@
             android:layout_height="32dp"
             android:layout_gravity="center"
             android:layout_marginTop="@dimen/space_lg"
-            android:indeterminateTint="@color/black_pure"
+            android:indeterminateTint="@color/accent_gold"
             android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_submit_pix_payment"
+            style="@style/PixelButton"
             android:layout_width="match_parent"
             android:layout_height="@dimen/primary_button_height"
             android:layout_marginTop="@dimen/space_xl"
-            android:backgroundTint="@color/black_pure"
-            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
             android:text="@string/payment_confirm"
-            android:textColor="@color/white"
-            app:cornerRadius="8dp" />
+            android:textColor="@color/text_on_accent"
+            app:backgroundTint="@color/accent_gold"
+            app:cornerRadius="14dp" />
 
     </LinearLayout>
 

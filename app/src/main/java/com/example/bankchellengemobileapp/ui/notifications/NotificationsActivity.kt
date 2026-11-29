@@ -88,7 +88,7 @@ class NotificationsActivity : AppCompatActivity() {
                     resources.getDimensionPixelSize(R.dimen.space_md),
                     resources.getDimensionPixelSize(R.dimen.space_md)
                 )
-                setBackgroundResource(R.drawable.bg_profile_stat_card)
+                setBackgroundResource(R.drawable.bg_notification_item)
             }
 
             val title = TextView(this).apply {
@@ -97,13 +97,13 @@ class NotificationsActivity : AppCompatActivity() {
                 } else {
                     getString(R.string.notification_payment)
                 }
-                setTextColor(getColor(R.color.white))
+                setTextColor(getColor(R.color.text_primary))
                 textSize = 16f
             }
 
             val description = TextView(this).apply {
                 text = transaction.description
-                setTextColor(getColor(R.color.silver_pearl))
+                setTextColor(getColor(R.color.text_secondary))
                 textSize = 14f
             }
 
@@ -113,9 +113,9 @@ class NotificationsActivity : AppCompatActivity() {
                 setTextColor(
                     getColor(
                         if (transaction.incoming) {
-                            R.color.pixel_green
+                            R.color.state_positive
                         } else {
-                            R.color.pixel_red
+                            R.color.state_negative
                         }
                     )
                 )
@@ -124,7 +124,7 @@ class NotificationsActivity : AppCompatActivity() {
 
             val date = TextView(this).apply {
                 text = transaction.dateTime.format(formatter)
-                setTextColor(getColor(R.color.gray_secondary))
+                setTextColor(getColor(R.color.text_tertiary))
                 textSize = 12f
             }
 

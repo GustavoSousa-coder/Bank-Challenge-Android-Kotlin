@@ -4,57 +4,57 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    android:fillViewport="true">
+    android:background="@color/app_background"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:scrollbars="none">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="@dimen/space_xl">
+        android:paddingBottom="36dp">
 
         <TextView
             android:id="@+id/text_transactions_title"
+            style="@style/PixelText.Md"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/space_lg"
             android:layout_marginTop="@dimen/space_xl"
-            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
             android:text="@string/transactions_hub_title"
-            android:textColor="@color/black_pure"
+            android:textColor="@color/text_primary"
             android:textSize="25sp"
-            android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/text_transactions_subtitle"
+            style="@style/BodyText"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/space_lg"
-            android:layout_marginTop="@dimen/space_xs"
-            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+            android:layout_marginTop="@dimen/space_sm"
             android:text="@string/transactions_hub_subtitle"
-            android:textColor="@color/gray_secondary"
-            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/text_transactions_title" />
 
+        <!-- Formas de pagamento -->
+
         <TextView
-            android:id="@+id/text_payment_methods_title"
+            style="@style/PixelText.Sm"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/space_lg"
             android:layout_marginTop="@dimen/space_xl"
-            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
             android:text="@string/transactions_payment_methods"
-            android:textColor="@color/black_pure"
-            android:textSize="17sp"
-            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/text_transactions_subtitle" />
 
-        <!-- PIX -->
+        <!-- Pix -->
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_payment_pix"
@@ -65,14 +65,14 @@
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="12dp"
+            app:cardBackgroundColor="@color/surface_primary"
+            app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/silver_pearl"
-            app:strokeWidth="@dimen/pixel_border"
+            app:strokeColor="@color/outline_subtle"
+            app:strokeWidth="1dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/text_payment_methods_title">
+            app:layout_constraintTop_toBottomOf="@id/text_transactions_subtitle">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -82,9 +82,9 @@
                 android:padding="@dimen/space_lg">
 
                 <FrameLayout
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
-                    android:background="@color/black_pure">
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
+                    android:background="@drawable/bg_action_tile">
 
                     <ImageView
                         android:layout_width="28dp"
@@ -92,7 +92,8 @@
                         android:layout_gravity="center"
                         android:contentDescription="@string/cd_payment_pix"
                         android:src="@drawable/ic_zap"
-                        app:tint="@color/white" />
+                        app:tint="@color/accent_gold" />
+
                 </FrameLayout>
 
                 <LinearLayout
@@ -103,37 +104,36 @@
                     android:orientation="vertical">
 
                     <TextView
+                        style="@style/PixelText.Sm"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                         android:text="@string/transactions_pix_title"
-                        android:textColor="@color/black_pure"
-                        android:textSize="17sp"
-                        android:textStyle="bold" />
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
 
                     <TextView
+                        style="@style/BodyText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_xs"
-                        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                         android:text="@string/transactions_pix_description"
-                        android:textColor="@color/gray_secondary"
-                        android:textSize="12sp" />
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
 
                 </LinearLayout>
 
                 <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
                     android:contentDescription="@null"
-                    android:src="@drawable/ic_transfer"
-                    app:tint="@color/black_pure" />
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="@color/accent_gold" />
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- CARTAO VIRTUAL -->
+        <!-- Cartão virtual -->
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_payment_virtual"
@@ -144,11 +144,11 @@
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="12dp"
+            app:cardBackgroundColor="@color/surface_primary"
+            app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/silver_pearl"
-            app:strokeWidth="@dimen/pixel_border"
+            app:strokeColor="@color/outline_subtle"
+            app:strokeWidth="1dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/card_payment_pix">
@@ -161,9 +161,9 @@
                 android:padding="@dimen/space_lg">
 
                 <FrameLayout
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
-                    android:background="@color/black_pure">
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
+                    android:background="@drawable/bg_action_tile">
 
                     <ImageView
                         android:layout_width="28dp"
@@ -171,7 +171,8 @@
                         android:layout_gravity="center"
                         android:contentDescription="@string/cd_payment_card"
                         android:src="@drawable/ic_credit_card"
-                        app:tint="@color/white" />
+                        app:tint="@color/accent_gold" />
+
                 </FrameLayout>
 
                 <LinearLayout
@@ -182,49 +183,47 @@
                     android:orientation="vertical">
 
                     <TextView
+                        style="@style/PixelText.Sm"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                         android:text="@string/transactions_card_title"
-                        android:textColor="@color/black_pure"
-                        android:textSize="17sp"
-                        android:textStyle="bold" />
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
 
                     <TextView
+                        style="@style/BodyText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_xs"
-                        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                         android:text="@string/transactions_card_description"
-                        android:textColor="@color/gray_secondary"
-                        android:textSize="12sp" />
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
 
                 </LinearLayout>
 
                 <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
                     android:contentDescription="@null"
-                    android:src="@drawable/ic_transfer"
-                    app:tint="@color/black_pure" />
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="@color/accent_gold" />
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- GERENCIAMENTO -->
+        <!-- Gerenciamento -->
 
         <TextView
             android:id="@+id/text_management_title"
+            style="@style/PixelText.Sm"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/space_lg"
             android:layout_marginTop="@dimen/space_xl"
-            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
             android:text="@string/transactions_management_title"
-            android:textColor="@color/black_pure"
-            android:textSize="17sp"
-            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/card_payment_virtual" />
 
@@ -236,9 +235,9 @@
             android:layout_marginTop="@dimen/space_md"
             android:fontFamily="@font/bitcountpropsingle_cursive_regular"
             android:text="@string/transactions_register_pix"
-            android:textColor="@color/white"
-            app:backgroundTint="@color/black_pure"
-            app:cornerRadius="8dp"
+            android:textColor="@color/text_on_accent"
+            app:backgroundTint="@color/accent_gold"
+            app:cornerRadius="14dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/text_management_title" />
@@ -251,14 +250,16 @@
             android:layout_marginTop="@dimen/space_sm"
             android:fontFamily="@font/bitcountpropsingle_cursive_regular"
             android:text="@string/transactions_create_card"
-            android:textColor="@color/white"
-            app:backgroundTint="@color/black_pure"
-            app:cornerRadius="8dp"
+            android:textColor="@color/text_primary"
+            app:backgroundTint="@color/surface_secondary"
+            app:cornerRadius="14dp"
+            app:strokeColor="@color/outline_subtle"
+            app:strokeWidth="1dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btn_manage_pix_keys" />
 
-        <!-- RESUMO -->
+        <!-- Resumo -->
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_transactions_overview"
@@ -266,9 +267,14 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/space_lg"
             android:layout_marginTop="@dimen/space_xl"
-            app:cardBackgroundColor="@color/black_pure"
-            app:cardCornerRadius="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardBackgroundColor="@color/surface_primary"
+            app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
+            app:strokeColor="@color/outline_subtle"
+            app:strokeWidth="1dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btn_manage_virtual_cards">
@@ -279,29 +285,44 @@
                 android:orientation="vertical"
                 android:padding="@dimen/space_lg">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-                    android:text="@string/transactions_overview_title"
-                    android:textColor="@color/white"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/PixelText.Sm"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/transactions_overview_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp" />
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_chart"
+                        app:tint="@color/accent_gold" />
+
+                </LinearLayout>
 
                 <TextView
+                    style="@style/BodyText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_sm"
-                    android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                     android:text="@string/transactions_overview_description"
-                    android:textColor="@color/silver_pearl"
+                    android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginVertical="@dimen/space_md"
-                    android:background="@color/gray_disabled" />
+                    android:background="@color/outline_subtle" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -316,29 +337,27 @@
                         android:orientation="vertical">
 
                         <TextView
+                            style="@style/PixelText.Xs"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                             android:text="@string/transactions_pix_label"
-                            android:textColor="@color/silver_pearl"
-                            android:textSize="12sp" />
+                            android:textColor="@color/text_tertiary" />
 
                         <TextView
+                            style="@style/BodyText"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/space_xs"
-                            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                             android:text="@string/transactions_pix_summary"
-                            android:textColor="@color/white"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp" />
 
                     </LinearLayout>
 
                     <View
                         android:layout_width="1dp"
-                        android:layout_height="40dp"
-                        android:background="@color/gray_disabled" />
+                        android:layout_height="42dp"
+                        android:background="@color/outline_subtle" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -348,22 +367,20 @@
                         android:orientation="vertical">
 
                         <TextView
+                            style="@style/PixelText.Xs"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                             android:text="@string/transactions_card_label"
-                            android:textColor="@color/silver_pearl"
-                            android:textSize="12sp" />
+                            android:textColor="@color/text_tertiary" />
 
                         <TextView
+                            style="@style/BodyText"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/space_xs"
-                            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                             android:text="@string/transactions_card_summary"
-                            android:textColor="@color/white"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp" />
 
                     </LinearLayout>
 

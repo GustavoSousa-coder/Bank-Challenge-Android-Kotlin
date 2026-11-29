@@ -2,14 +2,15 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/app_background"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/space_lg">
+        android:padding="@dimen/space_lg"
+        android:paddingBottom="@dimen/space_xl">
 
         <TextView
             android:id="@+id/btn_notifications_back"
@@ -17,9 +18,9 @@
             android:layout_width="wrap_content"
             android:layout_height="48dp"
             android:gravity="center_vertical"
-            android:text="‹  VOLTAR"
-            android:textColor="@color/black_pure"
-            android:textSize="16sp" />
+            android:text="@string/common_back"
+            android:textColor="@color/accent_gold"
+            android:textSize="14sp" />
 
         <TextView
             style="@style/PixelText.Md"
@@ -27,8 +28,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_lg"
             android:text="@string/notifications_title"
-            android:textColor="@color/black_pure"
-            android:textSize="25sp" />
+            android:textColor="@color/text_primary"
+            android:textSize="23sp" />
 
         <TextView
             style="@style/BodyText"
@@ -36,7 +37,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_sm"
             android:text="@string/notifications_subtitle"
-            android:textColor="@color/gray_secondary" />
+            android:textColor="@color/text_secondary" />
 
         <TextView
             android:id="@+id/text_notifications_summary"
@@ -44,21 +45,21 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_xl"
-            android:textColor="@color/black_pure"
-            android:textSize="14sp" />
+            android:textColor="@color/accent_gold"
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/text_notifications_empty"
             style="@style/BodyText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_xl"
-            android:background="@drawable/bg_rounded_borders"
+            android:layout_marginTop="@dimen/space_lg"
+            android:background="@drawable/bg_notification_item"
             android:gravity="center"
-            android:minHeight="140dp"
+            android:minHeight="150dp"
             android:padding="@dimen/space_lg"
             android:text="@string/notifications_empty"
-            android:textColor="@color/gray_secondary" />
+            android:textColor="@color/text_secondary" />
 
         <LinearLayout
             android:id="@+id/notifications_container"

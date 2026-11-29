@@ -1,14 +1,19 @@
+
 package com.example.bankchellengemobileapp.ui.splash
 
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.example.bankchellengemobileapp.R
 import com.example.bankchellengemobileapp.network.OnboardingManager
 import com.example.bankchellengemobileapp.network.TokenManager
 import com.example.bankchellengemobileapp.ui.login.LoginActivity
 import com.example.bankchellengemobileapp.ui.register.AccountSetupActivity
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 @SuppressLint("CustomSplashScreen")
 class SplashActivity : AppCompatActivity() {
@@ -17,17 +22,26 @@ class SplashActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
 
-        val destination = when {
-            TokenManager.getToken(this) != null && OnboardingManager.getPendingClientUuid(this) != null ->
-                AccountSetupActivity::class.java
+        lifecycleScope.launch {
+            delay(900L.milliseconds)
 
-            else ->
-                LoginActivity::class.java
+            val destination = when {
+                TokenManager.getToken(this@SplashActivity) != null &&
+                        OnboardingManager.getPendingClientUuid(this@SplashActivity) != null -> {
+                    AccountSetupActivity::class.java
+                }
+
+                else -> {
+                    LoginActivity::class.java
+                }
+            }
+
+            if (!isFinishing && !isDestroyed) {
+                startActivity(
+                    Intent(this@SplashActivity, destination)
+                )
+                finish()
+            }
         }
-
-        startActivity(Intent(this, destination))
-        finish()
-
     }
-
 }

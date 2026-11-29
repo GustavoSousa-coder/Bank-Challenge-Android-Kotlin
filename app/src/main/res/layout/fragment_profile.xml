@@ -5,13 +5,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    android:fitsSystemWindows="true">
+    android:background="@color/app_background">
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:fillViewport="true"
+        android:clipToPadding="false"
+        android:scrollbars="none"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent">
 
@@ -20,23 +21,36 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/space_lg"
-            android:paddingBottom="@dimen/space_xl">
+            android:paddingTop="@dimen/space_xl"
+            android:paddingBottom="36dp">
 
             <TextView
                 style="@style/PixelText.Md"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_xl"
                 android:text="@string/profile_title"
-                android:textColor="@color/black_pure"
+                android:textColor="@color/text_primary"
                 android:textSize="24sp" />
+
+            <TextView
+                style="@style/BodyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:text="@string/profile_client_data"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <!-- Perfil principal -->
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_lg"
+                android:layout_marginTop="@dimen/space_xl"
+                android:background="@drawable/bg_glass_surface"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:padding="@dimen/space_xl">
 
                 <FrameLayout
                     android:layout_width="116dp"
@@ -51,12 +65,12 @@
                         android:contentDescription="@string/profile_photo_description"
                         android:scaleType="centerCrop"
                         android:src="@drawable/ic_user"
-                        app:tint="@color/gray_secondary" />
+                        app:tint="@color/accent_gold" />
 
                     <FrameLayout
                         android:id="@+id/btn_edit_photo"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_gravity="bottom|end"
                         android:background="@drawable/bg_edit_photo_circle"
                         android:clickable="true"
@@ -69,7 +83,7 @@
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_edit"
-                            app:tint="@color/white" />
+                            app:tint="@color/text_on_accent" />
 
                     </FrameLayout>
 
@@ -80,9 +94,9 @@
                     style="@style/PixelText.Md"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_md"
+                    android:layout_marginTop="@dimen/space_lg"
                     android:gravity="center"
-                    android:textColor="@color/black_pure"
+                    android:textColor="@color/text_primary"
                     android:textSize="22sp"
                     tools:text="Luis Gustavo" />
 
@@ -91,12 +105,20 @@
                     style="@style/BodyText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_xs"
+                    android:layout_marginTop="@dimen/space_sm"
                     android:gravity="center"
-                    android:textColor="@color/gray_secondary"
+                    android:textColor="@color/text_secondary"
                     tools:text="cliente@email.com" />
 
+                <View
+                    android:layout_width="48dp"
+                    android:layout_height="3dp"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:background="@color/accent_gold" />
+
             </LinearLayout>
+
+            <!-- Dados do cliente -->
 
             <TextView
                 style="@style/PixelText.Sm"
@@ -104,7 +126,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_xl"
                 android:text="@string/profile_client_data"
-                android:textColor="@color/black_pure"
+                android:textColor="@color/text_primary"
                 android:textSize="17sp" />
 
             <LinearLayout
@@ -120,96 +142,117 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/profile_client_id"
-                    android:textColor="@color/silver_pearl" />
+                    android:textColor="@color/text_tertiary" />
 
                 <TextView
                     android:id="@+id/text_client_id_value"
                     style="@style/BodyText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_xs"
-                    android:textColor="@color/white"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:textColor="@color/text_primary"
                     tools:text="UUID do cliente" />
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginVertical="@dimen/space_md"
-                    android:background="@color/gray_disabled" />
+                    android:layout_marginVertical="@dimen/space_lg"
+                    android:background="@color/outline_subtle" />
 
                 <TextView
                     style="@style/PixelText.Xs"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/profile_birth_date"
-                    android:textColor="@color/silver_pearl" />
+                    android:textColor="@color/text_tertiary" />
 
                 <TextView
                     android:id="@+id/text_client_birth_value"
                     style="@style/BodyText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_xs"
-                    android:textColor="@color/white"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:textColor="@color/text_primary"
                     tools:text="01/01/2000" />
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginVertical="@dimen/space_md"
-                    android:background="@color/gray_disabled" />
+                    android:layout_marginVertical="@dimen/space_lg"
+                    android:background="@color/outline_subtle" />
 
                 <TextView
                     style="@style/PixelText.Xs"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/profile_status"
-                    android:textColor="@color/silver_pearl" />
+                    android:textColor="@color/text_tertiary" />
 
                 <TextView
                     android:id="@+id/text_client_status_value"
                     style="@style/BodyText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_xs"
-                    android:textColor="@color/white"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:textColor="@color/state_positive"
                     tools:text="ACTIVE" />
 
             </LinearLayout>
+
+            <!-- Acesso rápido -->
 
             <TextView
                 style="@style/PixelText.Sm"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_xl"
-                android:text="@string/configura_es"
-                android:textColor="@color/black_pure"
+                android:text="@string/profile_options_title"
+                android:textColor="@color/text_primary"
                 android:textSize="17sp" />
 
-            <include
-                android:id="@+id/option_settings"
-                layout="@layout/item_profile_option"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_profile_stat_card"
+                android:orientation="vertical"
+                android:paddingVertical="@dimen/space_sm">
 
-            <include
-                android:id="@+id/option_notifications"
-                layout="@layout/item_profile_option"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                <include
+                    android:id="@+id/option_settings"
+                    layout="@layout/item_profile_option"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginHorizontal="@dimen/space_lg"
+                    android:background="@color/outline_subtle" />
+
+                <include
+                    android:id="@+id/option_notifications"
+                    layout="@layout/item_profile_option"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+            </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_logout"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/primary_button_height"
                 android:layout_marginTop="@dimen/space_xl"
                 android:background="@drawable/bg_rounded_borders"
-                android:backgroundTint="@color/error_red"
                 android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                 android:text="@string/logout"
-                android:textColor="@color/white"
-                android:textSize="17sp"
-                app:rippleColor="@color/pixel_red" />
+                android:textColor="@color/state_negative"
+                android:textSize="15sp"
+                app:backgroundTint="@color/surface_secondary"
+                app:cornerRadius="14dp"
+                app:strokeColor="@color/state_negative"
+                app:strokeWidth="1dp"
+                app:rippleColor="@color/state_negative" />
 
         </LinearLayout>
 

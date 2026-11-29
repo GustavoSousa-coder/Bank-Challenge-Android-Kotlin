@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/app_background"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/space_lg">
+        android:padding="@dimen/space_lg"
+        android:paddingBottom="@dimen/space_xl">
 
         <TextView
             android:id="@+id/btn_settings_back"
@@ -18,9 +18,9 @@
             android:layout_width="wrap_content"
             android:layout_height="48dp"
             android:gravity="center_vertical"
-            android:text="‹  VOLTAR"
-            android:textColor="@color/black_pure"
-            android:textSize="16sp" />
+            android:text="@string/common_back"
+            android:textColor="@color/accent_gold"
+            android:textSize="14sp" />
 
         <TextView
             style="@style/PixelText.Md"
@@ -28,8 +28,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_lg"
             android:text="@string/settings_title"
-            android:textColor="@color/black_pure"
-            android:textSize="25sp" />
+            android:textColor="@color/text_primary"
+            android:textSize="23sp" />
 
         <TextView
             style="@style/BodyText"
@@ -37,7 +37,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_sm"
             android:text="@string/settings_subtitle"
-            android:textColor="@color/gray_secondary" />
+            android:textColor="@color/text_secondary" />
+
+        <!-- Notificações -->
 
         <TextView
             style="@style/PixelText.Sm"
@@ -45,14 +47,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_xl"
             android:text="@string/settings_notifications_section"
-            android:textColor="@color/black_pure"
-            android:textSize="17sp" />
+            android:textColor="@color/accent_gold"
+            android:textSize="13sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_md"
-            android:background="@drawable/bg_profile_stat_card"
+            android:background="@drawable/bg_settings_panel"
             android:orientation="vertical"
             android:padding="@dimen/space_lg">
 
@@ -62,8 +64,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/settings_notifications"
-                android:textColor="@color/white"
-                android:textSize="16sp" />
+                android:textColor="@color/text_primary"
+                android:textSize="15sp" />
 
             <TextView
                 style="@style/BodyText"
@@ -71,13 +73,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_xs"
                 android:text="@string/settings_notifications_description"
-                android:textColor="@color/silver_pearl" />
+                android:textColor="@color/text_secondary" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginVertical="@dimen/space_md"
-                android:background="@color/gray_disabled" />
+                android:background="@color/outline_subtle" />
 
             <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/switch_transaction_alerts"
@@ -85,7 +87,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/settings_transaction_alerts"
-                android:textColor="@color/white"
+                android:textColor="@color/text_primary"
                 android:textSize="15sp" />
 
             <TextView
@@ -94,13 +96,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_xs"
                 android:text="@string/settings_transaction_description"
-                android:textColor="@color/silver_pearl" />
+                android:textColor="@color/text_secondary" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginVertical="@dimen/space_md"
-                android:background="@color/gray_disabled" />
+                android:background="@color/outline_subtle" />
 
             <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/switch_security_alerts"
@@ -108,7 +110,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/settings_security_alerts"
-                android:textColor="@color/white"
+                android:textColor="@color/text_primary"
                 android:textSize="15sp" />
 
             <TextView
@@ -117,9 +119,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_xs"
                 android:text="@string/settings_security_description"
-                android:textColor="@color/silver_pearl" />
+                android:textColor="@color/text_secondary" />
 
         </LinearLayout>
+
+        <!-- Privacidade -->
 
         <TextView
             style="@style/PixelText.Sm"
@@ -127,14 +131,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_xl"
             android:text="@string/settings_privacy_section"
-            android:textColor="@color/black_pure"
-            android:textSize="17sp" />
+            android:textColor="@color/accent_gold"
+            android:textSize="13sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_md"
-            android:background="@drawable/bg_profile_stat_card"
+            android:background="@drawable/bg_settings_panel"
             android:orientation="vertical"
             android:padding="@dimen/space_lg">
 
@@ -144,7 +148,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/settings_show_balance"
-                android:textColor="@color/white"
+                android:textColor="@color/text_primary"
                 android:textSize="15sp" />
 
             <TextView
@@ -153,7 +157,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_xs"
                 android:text="@string/settings_balance_description"
-                android:textColor="@color/silver_pearl" />
+                android:textColor="@color/text_secondary" />
 
         </LinearLayout>
 
@@ -164,7 +168,8 @@
             android:layout_marginTop="@dimen/space_xl"
             android:gravity="center"
             android:text="@string/settings_footer"
-            android:textColor="@color/gray_secondary" />
+            android:textColor="@color/text_tertiary"
+            android:textSize="12sp" />
 
     </LinearLayout>
 

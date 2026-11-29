@@ -5,16 +5,16 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    android:fitsSystemWindows="true">
+    android:background="@color/app_background">
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll_statistics"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:fillViewport="true"
         android:clipToPadding="false"
+        android:fillViewport="true"
         android:paddingBottom="@dimen/space_xl"
+        android:scrollbars="none"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent">
 
@@ -23,151 +23,151 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/space_lg"
-            android:paddingTop="@dimen/space_xl">
+            android:paddingTop="@dimen/space_xl"
+            android:paddingBottom="@dimen/space_xl">
 
-            <!-- Cabeçalho -->
             <TextView
                 android:id="@+id/text_statistics_title"
-                android:layout_width="wrap_content"
+                style="@style/PixelText.Md"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                 android:text="@string/estat_sticas"
-                android:textColor="@color/black_pure"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:textColor="@color/text_primary"
+                android:textSize="24sp" />
 
             <TextView
                 android:id="@+id/text_statistics_subtitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_xs"
-                android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-                android:text="@string/acompanhe_o_desempenho_das_suas_movimenta_es"
-                android:textColor="@color/gray_secondary"
-                android:textSize="14sp" />
-
-            <!-- Filtros de período -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_xl"
-                android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-                android:text="@string/per_odo_de_an_lise"
-                android:textColor="@color/black_pure"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/chip_group_statistics_period"
+                style="@style/BodyText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_sm"
-                app:singleSelection="true"
-                app:selectionRequired="true"
-                app:chipSpacingHorizontal="@dimen/space_sm"
-                app:chipSpacingVertical="@dimen/space_sm">
+                android:text="@string/acompanhe_o_desempenho_das_suas_movimenta_es"
+                android:textColor="@color/text_secondary" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_statistics_1_min"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="true"
-                    android:text="@string/_1_min"
-                    android:textColor="@color/black_pure"
-                    android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-                    app:chipBackgroundColor="@color/silver_light"
-                    app:chipStrokeColor="@color/black_pure"
-                    app:chipStrokeWidth="1dp" />
+            <!-- Período -->
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_statistics_5_min"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/_5_min"
-                    android:textColor="@color/black_pure"
-                    android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-                    app:chipBackgroundColor="@color/white"
-                    app:chipStrokeColor="@color/silver_pearl"
-                    app:chipStrokeWidth="1dp" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_statistics_15_min"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/_15_min"
-                    android:textColor="@color/black_pure"
-                    android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-                    app:chipBackgroundColor="@color/white"
-                    app:chipStrokeColor="@color/silver_pearl"
-                    app:chipStrokeWidth="1dp" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_statistics_1_hour"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/_1_hora"
-                    android:textColor="@color/black_pure"
-                    android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-                    app:chipBackgroundColor="@color/white"
-                    app:chipStrokeColor="@color/silver_pearl"
-                    app:chipStrokeWidth="1dp" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_statistics_24_hours"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/_24_horas"
-                    android:textColor="@color/black_pure"
-                    android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-                    app:chipBackgroundColor="@color/white"
-                    app:chipStrokeColor="@color/silver_pearl"
-                    app:chipStrokeWidth="1dp" />
-
-            </com.google.android.material.chip.ChipGroup>
-
-            <!-- Botão de atualização -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_statistics_search"
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/primary_button_height"
-                android:layout_marginTop="@dimen/space_md"
-                android:backgroundTint="@color/black_pure"
-                android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-                android:text="@string/atualizar_estat_sticas"
-                android:textColor="@color/white"
-                app:cornerRadius="0dp" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                app:cardBackgroundColor="@color/surface_primary"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/outline_subtle"
+                app:strokeWidth="1dp">
 
-            <!-- Estado de carregamento -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_lg">
+
+                    <TextView
+                        style="@style/PixelText.Sm"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/per_odo_de_an_lise"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp" />
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/chip_group_statistics_period"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_md"
+                        app:chipSpacingHorizontal="@dimen/space_sm"
+                        app:chipSpacingVertical="@dimen/space_sm"
+                        app:selectionRequired="true"
+                        app:singleSelection="true">
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip_statistics_1_min"
+                            style="@style/PixelChip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="@string/_1_min"
+                            app:chipBackgroundColor="@color/statistics_chip_background" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip_statistics_5_min"
+                            style="@style/PixelChip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/_5_min"
+                            app:chipBackgroundColor="@color/statistics_chip_background" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip_statistics_15_min"
+                            style="@style/PixelChip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/_15_min"
+                            app:chipBackgroundColor="@color/statistics_chip_background" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip_statistics_1_hour"
+                            style="@style/PixelChip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/_1_hora"
+                            app:chipBackgroundColor="@color/statistics_chip_background" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip_statistics_24_hours"
+                            style="@style/PixelChip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/_24_horas"
+                            app:chipBackgroundColor="@color/statistics_chip_background" />
+
+                    </com.google.android.material.chip.ChipGroup>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_statistics_search"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/primary_button_height"
+                        android:layout_marginTop="@dimen/space_lg"
+                        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+                        android:text="@string/atualizar_estat_sticas"
+                        android:textColor="@color/text_on_accent"
+                        app:backgroundTint="@color/accent_gold"
+                        app:cornerRadius="14dp" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Carregamento -->
+
             <ProgressBar
                 android:id="@+id/progress_statistics"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:layout_gravity="center"
                 android:layout_marginTop="@dimen/space_xl"
-                android:indeterminateTint="@color/black_pure"
+                android:indeterminateTint="@color/accent_gold"
                 android:visibility="gone"
                 tools:visibility="gone" />
 
-            <!-- Mensagem de erro -->
+            <!-- Erro -->
+
             <TextView
                 android:id="@+id/text_statistics_error"
+                style="@style/BodyText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_lg"
-                android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+                android:background="@drawable/bg_statistics_error"
                 android:gravity="center"
+                android:padding="@dimen/space_lg"
                 android:text="@string/n_o_foi_poss_vel_carregar_as_estat_sticas"
-                android:textColor="@color/error_red"
-                android:textSize="14sp"
+                android:textColor="@color/state_negative"
                 android:visibility="gone"
                 tools:visibility="gone" />
 
-            <!-- Conteúdo das estatísticas -->
+            <!-- Conteúdo -->
+
             <LinearLayout
                 android:id="@+id/statistics_content"
                 android:layout_width="match_parent"
@@ -176,55 +176,56 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/PixelText.Sm"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/resumo_das_movimenta_es"
-                    android:textColor="@color/black_pure"
-                    android:textSize="17sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/bitcountpropsingle_cursive_regular" />
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
 
-                <!-- Quantidade de transações -->
+                <!-- Total -->
+
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_md"
-                    app:cardBackgroundColor="@color/black_pure"
-                    app:cardCornerRadius="0dp"
+                    app:cardBackgroundColor="@color/surface_primary"
+                    app:cardCornerRadius="18dp"
                     app:cardElevation="0dp"
-                    app:strokeWidth="0dp">
+                    app:strokeColor="@color/accent_gold_dark"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="@drawable/bg_balance_gradient"
                         android:orientation="vertical"
                         android:padding="@dimen/space_lg">
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            style="@style/PixelText.Xs"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/total_de_transa_es"
-                            android:textColor="@color/silver_pearl"
-                            android:textSize="12sp"
-                            android:fontFamily="@font/bitcountpropsingle_cursive_regular" />
+                            android:textColor="@color/text_secondary" />
 
                         <TextView
                             android:id="@+id/text_statistics_count"
-                            android:layout_width="wrap_content"
+                            style="@style/PixelText.Md"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/space_sm"
                             android:text="@string/_0"
-                            android:textColor="@color/white"
-                            android:textSize="30sp"
-                            android:textStyle="bold"
-                            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+                            android:textColor="@color/accent_gold"
+                            android:textSize="34sp"
                             tools:text="128" />
 
                     </LinearLayout>
 
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Valores financeiros -->
+                <!-- Indicadores -->
+
                 <GridLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -234,16 +235,17 @@
                     android:useDefaultMargins="false">
 
                     <!-- Soma -->
+
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
                         android:layout_height="116dp"
                         android:layout_columnWeight="1"
                         android:layout_marginEnd="@dimen/space_xs"
                         android:layout_marginBottom="@dimen/space_sm"
-                        app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="0dp"
+                        app:cardBackgroundColor="@color/surface_secondary"
+                        app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
-                        app:strokeColor="@color/silver_pearl"
+                        app:strokeColor="@color/outline_subtle"
                         app:strokeWidth="1dp">
 
                         <LinearLayout
@@ -254,39 +256,39 @@
                             android:padding="@dimen/space_md">
 
                             <TextView
+                                style="@style/PixelText.Xs"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/soma"
-                                android:textColor="@color/gray_secondary"
-                                android:textSize="12sp"
-                                android:fontFamily="@font/bitcountpropsingle_cursive_regular" />
+                                android:textColor="@color/text_secondary" />
 
                             <TextView
                                 android:id="@+id/text_statistics_sum"
+                                style="@style/PixelText.Md"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/space_sm"
                                 android:text="@string/r_0_00"
-                                android:textColor="@color/black_pure"
-                                android:textSize="19sp"
-                                android:textStyle="bold"
-                                android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+                                android:textColor="@color/state_positive"
+                                android:textSize="18sp"
                                 tools:text="R$ 2.450,00" />
 
                         </LinearLayout>
+
                     </com.google.android.material.card.MaterialCardView>
 
                     <!-- Média -->
+
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
                         android:layout_height="116dp"
                         android:layout_columnWeight="1"
                         android:layout_marginStart="@dimen/space_xs"
                         android:layout_marginBottom="@dimen/space_sm"
-                        app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="0dp"
+                        app:cardBackgroundColor="@color/surface_secondary"
+                        app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
-                        app:strokeColor="@color/silver_pearl"
+                        app:strokeColor="@color/outline_subtle"
                         app:strokeWidth="1dp">
 
                         <LinearLayout
@@ -297,38 +299,38 @@
                             android:padding="@dimen/space_md">
 
                             <TextView
+                                style="@style/PixelText.Xs"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/m_dia"
-                                android:textColor="@color/gray_secondary"
-                                android:textSize="12sp"
-                                android:fontFamily="@font/bitcountpropsingle_cursive_regular" />
+                                android:textColor="@color/text_secondary" />
 
                             <TextView
                                 android:id="@+id/text_statistics_avg"
+                                style="@style/PixelText.Md"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/space_sm"
                                 android:text="@string/_0_00"
-                                android:textColor="@color/black_pure"
-                                android:textSize="19sp"
-                                android:textStyle="bold"
-                                android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+                                android:textColor="@color/accent_gold"
+                                android:textSize="18sp"
                                 tools:text="R$ 120,00" />
 
                         </LinearLayout>
+
                     </com.google.android.material.card.MaterialCardView>
 
                     <!-- Menor valor -->
+
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
                         android:layout_height="116dp"
                         android:layout_columnWeight="1"
                         android:layout_marginEnd="@dimen/space_xs"
-                        app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="0dp"
+                        app:cardBackgroundColor="@color/surface_secondary"
+                        app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
-                        app:strokeColor="@color/silver_pearl"
+                        app:strokeColor="@color/outline_subtle"
                         app:strokeWidth="1dp">
 
                         <LinearLayout
@@ -339,38 +341,38 @@
                             android:padding="@dimen/space_md">
 
                             <TextView
+                                style="@style/PixelText.Xs"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/menor_valor"
-                                android:textColor="@color/gray_secondary"
-                                android:textSize="12sp"
-                                android:fontFamily="@font/bitcountpropsingle_cursive_regular" />
+                                android:textColor="@color/text_secondary" />
 
                             <TextView
                                 android:id="@+id/text_statistics_min"
+                                style="@style/PixelText.Md"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/space_sm"
                                 android:text="@string/_00"
-                                android:textColor="@color/black_pure"
-                                android:textSize="19sp"
-                                android:textStyle="bold"
-                                android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+                                android:textColor="@color/text_primary"
+                                android:textSize="18sp"
                                 tools:text="R$ 15,00" />
 
                         </LinearLayout>
+
                     </com.google.android.material.card.MaterialCardView>
 
                     <!-- Maior valor -->
+
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
                         android:layout_height="116dp"
                         android:layout_columnWeight="1"
                         android:layout_marginStart="@dimen/space_xs"
-                        app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="0dp"
+                        app:cardBackgroundColor="@color/surface_secondary"
+                        app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
-                        app:strokeColor="@color/silver_pearl"
+                        app:strokeColor="@color/outline_subtle"
                         app:strokeWidth="1dp">
 
                         <LinearLayout
@@ -381,61 +383,61 @@
                             android:padding="@dimen/space_md">
 
                             <TextView
+                                style="@style/PixelText.Xs"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/maior_valor"
-                                android:textColor="@color/gray_secondary"
-                                android:textSize="12sp"
-                                android:fontFamily="@font/bitcountpropsingle_cursive_regular" />
+                                android:textColor="@color/text_secondary" />
 
                             <TextView
                                 android:id="@+id/text_statistics_max"
+                                style="@style/PixelText.Md"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/space_sm"
                                 android:text="@string/__0"
-                                android:textColor="@color/black_pure"
-                                android:textSize="19sp"
-                                android:textStyle="bold"
-                                android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+                                android:textColor="@color/accent_gold"
+                                android:textSize="18sp"
                                 tools:text="R$ 850,00" />
 
                         </LinearLayout>
+
                     </com.google.android.material.card.MaterialCardView>
 
                 </GridLayout>
 
             </LinearLayout>
 
-            <!-- Estado sem dados -->
+            <!-- Sem movimentações -->
+
             <LinearLayout
                 android:id="@+id/statistics_empty_state"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_xl"
+                android:background="@drawable/bg_glass_surface"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:padding="@dimen/space_xl"
                 android:visibility="gone"
                 tools:visibility="gone">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/under_line"
-                    android:textColor="@color/gray_secondary"
-                    android:textSize="36sp"
-                    android:fontFamily="@font/bitcountpropsingle_cursive_regular" />
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_receipt"
+                    android:contentDescription="@null"
+                    app:tint="@color/accent_gold" />
 
                 <TextView
+                    style="@style/BodyText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_sm"
+                    android:layout_marginTop="@dimen/space_md"
                     android:gravity="center"
                     android:text="@string/nenhuma_movimenta_o_encontrada_nesse_per_odo"
-                    android:textColor="@color/gray_secondary"
-                    android:textSize="14sp"
-                    android:fontFamily="@font/bitcountpropsingle_cursive_regular" />
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
 
             </LinearLayout>
 

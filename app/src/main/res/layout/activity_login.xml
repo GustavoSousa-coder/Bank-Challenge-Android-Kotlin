@@ -1,117 +1,224 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/pixel_white">
+    android:background="@color/app_background">
 
-    <TextView
-        android:id="@+id/tvTitle"
+    <View
+        android:layout_width="240dp"
+        android:layout_height="240dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="-110dp"
+        android:layout_marginEnd="-100dp"
+        android:background="@drawable/bg_auth_orb"
+        android:alpha="0.55" />
+
+    <View
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="-90dp"
+        android:layout_marginBottom="-65dp"
+        android:background="@drawable/bg_auth_orb"
+        android:alpha="0.3" />
+
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="64dp"
-        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-        android:gravity="center"
-        android:text="@string/login_title"
-        android:textAlignment="center"
-        android:textSize="45sp"
-        android:textColor="@color/pixel_black"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:clipToPadding="false">
 
-    <TextView
-        android:id="@+id/tvSubtitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-        android:text="@string/description_sub_title"
-        android:textAlignment="center"
-        android:textSize="25sp"
-        android:textColor="@color/pixel_black"
-        app:layout_constraintTop_toBottomOf="@id/tvTitle"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingTop="42dp"
+            android:paddingBottom="32dp">
 
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline_button_top"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.88" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-    <EditText
-        android:id="@+id/editEmail"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="24dp"
-        android:layout_marginTop="32dp"
-        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-        android:hint="@string/email"
-        android:inputType="textEmailAddress"
-        android:layerType="software"
-        android:padding="20dp"
-        android:textColorHint="@color/pixel_white"
-        android:textSize="20sp"
-        android:background="@drawable/bg_rounded_borders"
-        app:layout_constraintTop_toBottomOf="@id/tvSubtitle"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+                <TextView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_balance_gradient"
+                    android:gravity="center"
+                    android:text="PF"
+                    android:textColor="@color/accent_gold"
+                    android:textSize="17sp"
+                    android:fontFamily="@font/bitcountpropsingle_cursive_regular" />
 
-    <EditText
-        android:id="@+id/editSenha"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="24dp"
-        android:layout_marginTop="16dp"
-        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-        android:hint="@string/senha"
-        android:inputType="textPassword"
-        android:layerType="software"
-        android:padding="20dp"
-        android:textColor="@color/cardview_dark_background"
-        android:textColorHint="@color/pixel_white"
-        android:textSize="20sp"
-        android:background="@drawable/bg_rounded_borders"
-        app:layout_constraintTop_toBottomOf="@id/editEmail"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
 
-    <Button
-        android:id="@+id/btnEntrar"
-        android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:layout_marginHorizontal="24dp"
-        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-        android:gravity="center"
-        android:text="@string/button_entrar"
-        android:textSize="20sp"
-        android:textColor="@color/pixel_white"
-        android:background="@drawable/bg_rounded_borders"
-        app:backgroundTint="@color/pixel_black"
-        app:cornerRadius="5dp"
-        app:shapeAppearanceOverlay="@style/RoundedCorners"
-        app:layout_constraintTop_toTopOf="@id/guideline_button_top"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PIX BANK"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/bitcountpropsingle_cursive_regular" />
 
-    <TextView
-        android:id="@+id/txtCadastro"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:clickable="true"
-        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-        android:gravity="center"
-        android:text="@string/text_view_cadastro_login"
-        android:textAlignment="center"
-        android:textSize="15sp"
-        android:textColor="@color/pixel_black"
-        tools:ignore="KeyboardInaccessibleWidget"
-        app:layout_constraintTop_toBottomOf="@id/btnEntrar"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="FINANCE • DIGITAL"
+                        android:textColor="@color/accent_gold"
+                        android:textSize="9sp"
+                        android:letterSpacing="0.08" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="62dp"
+                android:text="BEM-VINDO DE VOLTA"
+                android:textColor="@color/accent_gold"
+                android:textSize="11sp"
+                android:letterSpacing="0.15"
+                android:fontFamily="sans"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+                android:text="@string/login_title"
+                android:textColor="@color/text_primary"
+                android:textSize="34sp" />
+
+            <TextView
+                android:id="@+id/tvSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="sans"
+                android:text="@string/description_sub_title"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="34dp"
+                android:background="@drawable/bg_glass_surface"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/seus_dados_de_acesso"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp"
+                    android:letterSpacing="0.1"
+                    android:textStyle="bold"
+                    tools:ignore="SmallSp" />
+
+                <EditText
+                    android:id="@+id/editEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="58dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/bg_auth_field"
+                    android:fontFamily="sans"
+                    android:hint="@string/email"
+                    android:inputType="textEmailAddress"
+                    android:autofillHints="emailAddress"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_tertiary"
+                    android:textSize="15sp"
+                    android:singleLine="true" />
+
+                <EditText
+                    android:id="@+id/editSenha"
+                    android:layout_width="match_parent"
+                    android:layout_height="58dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_auth_field"
+                    android:fontFamily="sans"
+                    android:hint="@string/senha"
+                    android:inputType="textPassword"
+                    android:autofillHints="password"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_tertiary"
+                    android:textSize="15sp"
+                    android:singleLine="true" />
+
+                <Button
+                    android:id="@+id/btnEntrar"
+                    android:layout_width="match_parent"
+                    android:layout_height="58dp"
+                    android:layout_marginTop="24dp"
+                    android:background="@drawable/bg_auth_button"
+                    android:fontFamily="@font/bitcountpropsingle_cursive_regular"
+                    android:gravity="center"
+                    android:text="@string/button_entrar"
+                    android:textColor="@color/text_on_accent"
+                    android:textSize="15sp"
+                    android:stateListAnimator="@null"
+                    app:backgroundTint="@null" />
+
+                <TextView
+                    android:id="@+id/txtCadastro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="sans"
+                    android:gravity="center"
+                    android:text="@string/text_view_cadastro_login"
+                    android:textColor="@color/accent_gold"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:background="@color/state_positive" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="AMBIENTE DIGITAL SEGURO"
+                    android:textColor="@color/text_tertiary"
+                    android:textSize="10sp"
+                    android:letterSpacing="0.08" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</FrameLayout>

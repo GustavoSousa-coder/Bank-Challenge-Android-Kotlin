@@ -5,214 +5,283 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    android:fitsSystemWindows="true">
+    android:background="@color/app_background">
 
-    <TextView
-        android:id="@+id/text_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_xl"
-        android:layout_marginStart="@dimen/space_lg"
-        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-        android:text="Estatísticas"
-        android:textColor="@color/black_pure"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <com.google.android.material.chip.ChipGroup
-        android:id="@+id/chip_group_period"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_lg"
-        android:paddingHorizontal="@dimen/space_lg"
-        app:singleSelection="true"
-        app:selectionRequired="true"
-        app:layout_constraintTop_toBottomOf="@id/text_title">
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chip_day"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:checked="true"
-            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-            android:text="@string/dia" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chip_week"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-            android:text="@string/semana" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chip_month"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-            android:text="@string/m_s" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chip_year"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-            android:text="@string/ano" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chip_custom"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-            android:text="@string/personalizado" />
-
-    </com.google.android.material.chip.ChipGroup>
-
-    <LinearLayout
-        android:id="@+id/custom_range_row"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_md"
-        android:orientation="horizontal"
-        android:paddingHorizontal="@dimen/space_lg"
-        android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/chip_group_period"
-        tools:visibility="visible">
-
-        <EditText
-            android:id="@+id/edit_date_start"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="@dimen/space_sm"
-            android:background="@drawable/bg_input_field"
-            android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-            android:gravity="center"
-            android:hint="DD/MM/AAAA"
-            android:inputType="number"
-            android:maxLength="10"
-            android:paddingVertical="@dimen/space_md"
-            android:textColor="@color/black_pure"
-            android:textColorHint="@color/gray_secondary"
-            android:textSize="14sp" />
-
-    </LinearLayout>
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_search"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_lg"
-        android:layout_marginHorizontal="@dimen/space_lg"
-        android:backgroundTint="@color/black_pure"
-        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-        android:paddingVertical="@dimen/space_md"
-        android:text="Buscar"
-        android:textColor="@color/white"
-        app:cornerRadius="16dp"
-        app:icon="@drawable/ic_search"
-        app:iconTint="@color/white"
-        app:layout_constraintTop_toBottomOf="@id/custom_range_row" />
-
-    <LinearLayout
-        android:id="@+id/summary_row"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_lg"
-        android:orientation="horizontal"
-        android:paddingHorizontal="@dimen/space_lg"
-        app:layout_constraintTop_toBottomOf="@id/btn_search">
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="@dimen/space_sm"
-            android:background="@drawable/bg_profile_stat_card"
-            android:orientation="vertical"
-            android:padding="@dimen/space_md">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-                android:text="Entradas"
-                android:textColor="@color/silver_pearl"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/text_total_income"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-                android:text="R$ 0,00"
-                android:textColor="@color/white"
-                android:textSize="17sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="@dimen/space_sm"
-            android:background="@drawable/bg_profile_stat_card"
-            android:orientation="vertical"
-            android:padding="@dimen/space_md">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-                android:text="Saídas"
-                android:textColor="@color/silver_pearl"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/text_total_expense"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-                android:text="R$ 0,00"
-                android:textColor="@color/white"
-                android:textSize="17sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-    </LinearLayout>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recycler_results"
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="@dimen/space_md"
         android:clipToPadding="false"
-        android:paddingHorizontal="@dimen/space_lg"
+        android:fillViewport="true"
         android:paddingBottom="@dimen/space_lg"
-        app:layout_constraintTop_toBottomOf="@id/summary_row"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
 
-    <TextView
-        android:id="@+id/text_empty_results"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/bitcountpropsingle_cursive_regular"
-        android:text="Nenhuma transação encontrada para esse período"
-        android:textColor="@color/gray_secondary"
-        android:textSize="14sp"
-        android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/summary_row"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/space_lg"
+            android:paddingTop="@dimen/space_xl">
+
+            <TextView
+                android:id="@+id/text_title"
+                style="@style/PixelText.Md"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/statement_title"
+                android:textColor="@color/text_primary"
+                android:textSize="24sp" />
+
+            <TextView
+                style="@style/BodyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:text="@string/statement_subtitle"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:background="@drawable/bg_statement_panel"
+                android:orientation="vertical"
+                android:padding="@dimen/space_md">
+
+                <TextView
+                    style="@style/PixelText.Xs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/statement_filter_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chip_group_period"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    app:singleSelection="true"
+                    app:selectionRequired="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_day"
+                        style="@style/PixelChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/dia" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_week"
+                        style="@style/PixelChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/semana" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_month"
+                        style="@style/PixelChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/m_s" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_year"
+                        style="@style/PixelChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ano" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_custom"
+                        style="@style/PixelChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/personalizado" />
+
+                </com.google.android.material.chip.ChipGroup>
+
+                <LinearLayout
+                    android:id="@+id/custom_range_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <TextView
+                        style="@style/BodyText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/statement_date_legend"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+
+                    <EditText
+                        android:id="@+id/edit_date_start"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/field_height"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:background="@drawable/bg_statement_input"
+                        android:fontFamily="sans"
+                        android:gravity="center_vertical"
+                        android:hint="@string/statement_date_placeholder"
+                        android:inputType="date"
+                        android:maxLength="10"
+                        android:paddingHorizontal="@dimen/space_md"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_tertiary"
+                        android:textSize="14sp" />
+
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_search"
+                    style="@style/PixelButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/primary_button_height"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:text="@string/statement_apply"
+                    android:textColor="@color/text_on_accent"
+                    app:backgroundTint="@color/accent_gold"
+                    app:cornerRadius="14dp"
+                    app:icon="@drawable/ic_search"
+                    app:iconTint="@color/text_on_accent" />
+
+            </LinearLayout>
+
+            <TextView
+                style="@style/PixelText.Sm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:text="@string/statement_summary_title"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:id="@+id/summary_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:orientation="horizontal">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="@dimen/space_xs"
+                    app:cardBackgroundColor="@color/surface_secondary"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/outline_subtle"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_md">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/statement_label_incoming"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/text_total_income"
+                            style="@style/PixelText.Sm"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_sm"
+                            android:text="R$ 0,00"
+                            android:textColor="@color/state_positive"
+                            android:textSize="15sp"
+                            tools:text="R$ 2.450,00" />
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/space_xs"
+                    app:cardBackgroundColor="@color/surface_secondary"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/outline_subtle"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_md">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/statement_label_outgoing"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/text_total_expense"
+                            style="@style/PixelText.Sm"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_sm"
+                            android:text="R$ 0,00"
+                            android:textColor="@color/state_negative"
+                            android:textSize="15sp"
+                            tools:text="R$ 830,00" />
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+            <TextView
+                style="@style/PixelText.Sm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:text="@string/statement_recent_title"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_results"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:nestedScrollingEnabled="false"
+                android:clipToPadding="false"
+                android:paddingBottom="@dimen/space_lg"
+                tools:itemCount="4"
+                tools:listitem="@layout/item_transactions" />
+
+            <TextView
+                android:id="@+id/text_empty_results"
+                style="@style/BodyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:minHeight="120dp"
+                android:padding="@dimen/space_lg"
+                android:text="@string/statement_empty_desc"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

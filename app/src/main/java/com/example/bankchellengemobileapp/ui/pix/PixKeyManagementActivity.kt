@@ -1,6 +1,7 @@
 
 package com.example.bankchellengemobileapp.ui.pix
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
@@ -31,7 +32,7 @@ class PixKeyManagementActivity : AppCompatActivity() {
     private lateinit var emptyText: TextView
     private lateinit var containerKeys: LinearLayout
 
-    private val keyTypes = KeyType.values().toList()
+    private val keyTypes = KeyType.entries
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -125,6 +126,7 @@ class PixKeyManagementActivity : AppCompatActivity() {
         }
     }
 
+    @SuppressLint("SetTextI18n")
     private fun renderKeys(keys: List<com.example.bankchellengemobileapp.data.demo.DemoPixKey>) {
         containerKeys.removeAllViews()
 
@@ -136,13 +138,14 @@ class PixKeyManagementActivity : AppCompatActivity() {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = android.view.Gravity.CENTER_VERTICAL
                 setPadding(12, 12, 12, 12)
+                setBackgroundResource(R.drawable.bg_pix_key_row)
             }
 
             val description = TextView(this).apply {
                 text = "${key.keyType.name}\n${key.keyValue}"
                 textSize = 14f
                 setTextColor(
-                    getColor(R.color.black_pure)
+                    getColor(R.color.text_primary)
                 )
                 layoutParams = LinearLayout.LayoutParams(
                     0,

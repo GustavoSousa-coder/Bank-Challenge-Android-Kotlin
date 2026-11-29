@@ -2,18 +2,24 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/space_md"
-    app:cardBackgroundColor="@color/black_pure"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="0dp">
+    android:layout_marginBottom="@dimen/space_lg"
+    app:cardBackgroundColor="@color/surface_primary"
+    app:cardCornerRadius="22dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/outline_subtle"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@drawable/bg_virtual_card"
         android:orientation="vertical"
         android:padding="@dimen/space_lg">
+
+        <!-- Marca e status -->
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -27,16 +33,45 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/card_virtual_label"
-                android:textColor="@color/silver_pearl" />
+                android:textColor="@color/accent_gold"
+                android:textSize="13sp" />
 
             <TextView
                 android:id="@+id/text_card_item_status"
                 style="@style/PixelText.Micro"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/pixel_green" />
+                android:background="@drawable/bg_status_active"
+                android:paddingHorizontal="@dimen/space_sm"
+                android:paddingVertical="@dimen/space_xs"
+                android:textColor="@color/state_positive"
+                tools:text="ATIVO" />
 
         </LinearLayout>
+
+        <!-- Chip decorativo -->
+
+        <FrameLayout
+            android:layout_width="48dp"
+            android:layout_height="34dp"
+            android:layout_marginTop="@dimen/space_xl"
+            android:background="@drawable/bg_virtual_card_chip">
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="#805F4A13" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_gravity="center"
+                android:background="#805F4A13" />
+
+        </FrameLayout>
+
+        <!-- Número -->
 
         <TextView
             android:id="@+id/text_card_item_number"
@@ -45,41 +80,97 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_lg"
             android:letterSpacing="0.08"
-            android:textColor="@color/white" />
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            tools:text="•••• •••• •••• 4821" />
+
+        <!-- Titular -->
 
         <TextView
             android:id="@+id/text_card_item_holder"
             style="@style/BodyText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_md"
-            android:textColor="@color/silver_pearl" />
+            android:layout_marginTop="@dimen/space_lg"
+            android:textColor="@color/text_primary"
+            tools:text="LUIS GUSTAVO MOREIRA" />
 
-        <TextView
-            android:id="@+id/text_card_item_expiration"
-            style="@style/BodyText"
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="@dimen/space_md"
+            android:background="@color/outline_subtle" />
+
+        <!-- Informações -->
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_xs"
-            android:textColor="@color/silver_pearl" />
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/text_card_item_created"
-            style="@style/BodyText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_xs"
-            android:textColor="@color/gray_secondary" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/PixelText.Xs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/card_label_expiry"
+                    android:textColor="@color/text_tertiary" />
+
+                <TextView
+                    android:id="@+id/text_card_item_expiration"
+                    style="@style/BodyText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:textColor="@color/text_primary"
+                    tools:text="VALIDADE: 12/28" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/PixelText.Xs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/card_virtual_label"
+                    android:textColor="@color/text_tertiary" />
+
+                <TextView
+                    android:id="@+id/text_card_item_created"
+                    style="@style/BodyText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:textColor="@color/text_secondary"
+                    tools:text="CRIADO EM: 20/11/2026" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Exclusão -->
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_delete_card"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/secondary_button_height"
             android:layout_marginTop="@dimen/space_lg"
             android:text="@string/card_delete_button"
-            android:textColor="@color/pixel_red"
-            app:strokeColor="@color/pixel_red" />
+            android:textColor="@color/state_negative"
+            app:cornerRadius="12dp"
+            app:strokeColor="@color/state_negative"
+            app:strokeWidth="1dp" />
 
     </LinearLayout>
 

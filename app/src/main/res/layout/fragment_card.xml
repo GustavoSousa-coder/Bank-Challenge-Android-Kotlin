@@ -4,39 +4,47 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    android:fillViewport="true">
+    android:background="@color/app_background"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/space_lg"
-        android:paddingBottom="@dimen/space_xl">
+        android:paddingHorizontal="@dimen/space_lg"
+        android:paddingTop="@dimen/space_xl"
+        android:paddingBottom="36dp">
 
         <TextView
             style="@style/PixelText.Md"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/card_management_title"
-            android:textColor="@color/black_pure" />
+            android:textColor="@color/text_primary"
+            android:textSize="24sp" />
 
         <TextView
             style="@style/BodyText"
-            android:textSize="20sp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_xs"
             android:text="@string/card_management_subtitle"
-            android:textColor="@color/gray_secondary" />
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <!-- Destaque de criação -->
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_lg"
-            app:cardBackgroundColor="@color/black_pure"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="0dp">
+            android:layout_marginTop="@dimen/space_xl"
+            app:cardBackgroundColor="@color/surface_primary"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/outline_subtle"
+            app:strokeWidth="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -44,13 +52,29 @@
                 android:orientation="vertical"
                 android:padding="@dimen/space_lg">
 
+                <FrameLayout
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_action_tile">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_credit_card"
+                        app:tint="@color/accent_gold" />
+
+                </FrameLayout>
+
                 <TextView
                     style="@style/PixelText.Sm"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
+                    android:layout_marginTop="@dimen/space_lg"
                     android:text="@string/card_create_section"
-                    android:textColor="@color/white" />
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
 
                 <TextView
                     style="@style/BodyText"
@@ -58,7 +82,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_sm"
                     android:text="@string/card_create_description"
-                    android:textColor="@color/silver_pearl" />
+                    android:textColor="@color/text_secondary" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_generate_card"
@@ -67,22 +91,40 @@
                     android:layout_marginTop="@dimen/space_lg"
                     android:fontFamily="@font/bitcountpropsingle_cursive_regular"
                     android:text="@string/card_generate_button"
-                    android:textColor="@color/black_pure"
-                    app:backgroundTint="@color/white"
-                    app:cornerRadius="8dp" />
+                    android:textColor="@color/text_on_accent"
+                    app:backgroundTint="@color/accent_gold"
+                    app:cornerRadius="14dp"
+                    app:icon="@drawable/ic_plus"
+                    app:iconTint="@color/text_on_accent" />
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-        <TextView
-            style="@style/PixelText.Sm"
-            android:textSize="20sp"
+        <!-- Cartões cadastrados -->
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_xl"
-            android:text="@string/card_registered_section"
-            android:textColor="@color/black_pure" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/PixelText.Sm"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/card_registered_section"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <View
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/bg_notification_dot" />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/text_cards_empty"
@@ -90,25 +132,27 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_md"
+            android:background="@drawable/bg_glass_surface"
             android:gravity="center"
-            android:padding="@dimen/space_lg"
+            android:padding="@dimen/space_xl"
             android:text="@string/card_empty_list"
-            android:textColor="@color/gray_secondary"
+            android:textColor="@color/text_secondary"
             android:visibility="gone" />
 
         <LinearLayout
             android:id="@+id/container_cards"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_sm"
+            android:layout_marginTop="@dimen/space_md"
             android:orientation="vertical" />
 
         <ProgressBar
             android:id="@+id/progress_cards"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="@dimen/space_md"
+            android:layout_marginTop="@dimen/space_lg"
+            android:indeterminateTint="@color/accent_gold"
             android:visibility="gone" />
 
     </LinearLayout>
